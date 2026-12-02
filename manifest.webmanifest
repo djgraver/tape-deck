@@ -1,6 +1,6 @@
 {
-  "name": "Ferrite Tape Deck",
-  "short_name": "Tape Deck",
+  "name": "Ferrite TD-15",
+  "short_name": "Ferrite TD-15",
   "description": "A vintage cassette deck with a rack of hand-labelled tapes.",
   "start_url": "./",
   "scope": "./",
