@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* Layout: one walnut-cheeked aluminium deck as the hero, a wooden tape rack beneath it. Single dark "room at night" look. */
 :root{
@@ -14,34 +14,45 @@
   --paper:#f3eedf; --paper-line:#b9c8de;
   --text:#ece6da; --muted:#a89f90;
   --f-hand:"Reenie Beanie","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
-  --f-ui:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-ui:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{background:radial-gradient(120% 80% at 50% 0%,var(--wall-2),var(--wall) 70%);color:var(--text);font-family:var(--f-ui);min-height:100vh}
-.room{max-width:1040px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+.room{max-width:1040px;margin:0 auto;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);outline-offset:2px}
 
 /* ---------- deck ---------- */
-.deck{display:grid;grid-template-columns:22px 1fr 22px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.04) inset}
-.cheek{background:linear-gradient(90deg,var(--walnut-dk),var(--walnut) 40%,var(--walnut-dk)),var(--walnut);border-radius:6px 0 0 6px;position:relative;overflow:hidden}
+.unit{display:flex;flex-direction:column;align-items:stretch}
+.lid{height:14px;margin:0 18px;background:linear-gradient(180deg,#3a3631,#1f1c19);border-radius:6px 6px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.deck{display:grid;grid-template-columns:20px 1fr 20px;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.04) inset}
+.feet{display:flex;justify-content:space-between;padding:0 70px}
+.feet i{width:64px;height:9px;background:linear-gradient(180deg,#141210,#050404);border-radius:0 0 8px 8px}
+.cheek{background:linear-gradient(90deg,var(--walnut-dk),var(--walnut) 40%,var(--walnut-dk)),var(--walnut);border-radius:4px 0 0 4px;position:relative;overflow:hidden}
 .cheek::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,255,255,.04) 9px 10px,transparent 10px 17px)}
-.cheek.r{border-radius:0 6px 6px 0}
-.face{min-width:0;background:
+.cheek.r{border-radius:0 4px 4px 0}
+.face{position:relative;min-width:0;background:
   repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.03) 1px 2px,transparent 2px 3px),
   linear-gradient(180deg,var(--alu),var(--alu-2));
-  color:var(--engrave);padding:18px 22px 20px;display:flex;flex-direction:column;gap:18px;border-top:1px solid #e9e6df;border-bottom:3px solid var(--alu-dk)}
-.brand-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.brand{font-weight:700;letter-spacing:.32em;font-size:20px}
-.model{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--engrave-soft)}
-.spec{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--engrave-soft)}
-.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch}
-@media (max-width:760px){.main{grid-template-columns:1fr}.spec{margin-left:0}}
+  color:var(--engrave);padding:12px 26px 14px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #e9e6df;border-bottom:3px solid var(--alu-dk)}
+.face>.screw-f{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#eee,#8a867e 60%,#55524c);box-shadow:0 1px 0 rgba(255,255,255,.6)}
+.face>.screw-f::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#3a3733;transform:rotate(40deg)}
+/* engraved lettering: dark fill, light lip below, faint shadow above */
+.eng{color:rgba(38,36,33,.88);text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(0,0,0,.18);font-family:var(--f-ui);text-transform:uppercase}
+.brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.18);box-shadow:0 1px 0 rgba(255,255,255,.55)}
+.brand{font-weight:700;letter-spacing:.16em;font-size:19px;line-height:1}
+.model{font-weight:600;letter-spacing:.08em;font-size:12px}
+.spec{font-size:11px;letter-spacing:.08em;font-weight:500}
+.power{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;font-weight:700}
+.power b{width:9px;height:9px;border-radius:50%;background:var(--lamp-rec);box-shadow:0 0 8px var(--lamp-rec),inset 0 1px 1px rgba(255,255,255,.5)}
+.vents{display:flex;gap:4px}.vents i{width:3px;height:16px;border-radius:2px;background:#2d2b28;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.6)}
+.main{display:grid;grid-template-columns:minmax(0,min(54%,max(300px,calc((100vh - 330px)*1.55)))) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:760px){.main{grid-template-columns:1fr}.vents{display:none}}
 
-.bay{display:flex;flex-direction:column;gap:10px}
-.door{position:relative;background:linear-gradient(180deg,#16130f,#0d0b09);border-radius:6px;padding:18px;box-shadow:0 0 0 2px #77736b,0 0 0 4px #e3e0d9,inset 0 6px 18px rgba(0,0,0,.8);aspect-ratio:1.55;display:grid;place-items:center;overflow:hidden}
+.bay{display:flex;flex-direction:column;gap:8px}
+.door{position:relative;background:linear-gradient(180deg,#16130f,#0d0b09);border-radius:6px;padding:4.5% 5%;box-shadow:0 0 0 2px #77736b,0 0 0 4px #e3e0d9,inset 0 6px 18px rgba(0,0,0,.8);aspect-ratio:1.55;display:grid;place-items:center;overflow:hidden}
 .door .glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10) 0 18%,transparent 18% 60%,rgba(255,255,255,.05) 60% 64%,transparent 64%),linear-gradient(180deg,rgba(40,30,20,.25),rgba(0,0,0,.35))}
 #slot{width:100%;display:grid;place-items:center}
 .empty-bay{font-family:var(--f-ui);color:#7d746a;letter-spacing:.18em;text-transform:uppercase;font-size:13px;text-align:center;line-height:1.6}
@@ -73,7 +84,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 @media (prefers-reduced-motion:reduce){.cassette.inserting{animation:none}}
 
 /* ---------- right panel ---------- */
-.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
 .meter-box{background:linear-gradient(180deg,#1b1916,#0f0e0c);border-radius:6px;padding:8px;box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 2px #8a867e}
 #vu{width:100%;aspect-ratio:2.3;display:block;border-radius:3px}
 .readouts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -82,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .drum{width:1.15em;height:1.25em;overflow:hidden;font-family:var(--f-mono);font-size:26px;color:#efeae0;background:linear-gradient(180deg,#000,#2a2724 30%,#2a2724 70%,#000);border-radius:2px;text-align:center}
 .drum .strip{display:flex;flex-direction:column;line-height:1.25em;will-change:transform}
 .lamps{display:flex;gap:12px}
-.lamp{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;letter-spacing:.16em;font-weight:600}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;letter-spacing:.1em;font-weight:700}
 .lamp b{width:12px;height:12px;border-radius:50%;background:#4a1d18;box-shadow:inset 0 1px 2px rgba(0,0,0,.7)}
 .lamp.play b{background:#1d3a20}.lamp.tape b{background:#4a3818}
 .lamp.on.rec b{background:var(--lamp-rec);box-shadow:0 0 10px var(--lamp-rec)}
@@ -90,33 +101,44 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .lamp.on.tape b{background:var(--lamp-amber);box-shadow:0 0 10px var(--lamp-amber)}
 .lamp.blink b{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-.tapetime{font-family:var(--f-mono);font-size:13px;color:var(--engrave);margin-left:auto;font-variant-numeric:tabular-nums}
-.map-wrap{display:flex;flex-direction:column;gap:4px}
-.map-label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--engrave-soft);font-weight:600}
-#map{width:100%;height:18px;display:block;border-radius:2px;box-shadow:inset 0 0 0 1px #6f6b64}
+.msg{min-height:2.9em;font-size:13px;line-height:1.4;color:#e8d9b8;background:#14120f;border-radius:4px;padding:7px 10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 2px #8a867e;font-family:var(--f-ui);letter-spacing:.02em}
+.msg[data-kind="warn"]{color:#ffb27a}
 
-/* ---------- transport ---------- */
-.transport{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;background:#2b2925;padding:6px;border-radius:5px;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+/* ---------- lower control strip: line-in keys | transport | dials ---------- */
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:stretch}
+@media (max-width:760px){.strip{grid-template-columns:auto 1fr}.strip .tgroup{grid-column:1/-1;grid-row:1}.dials{justify-content:center;align-self:center}}
+.group{display:flex;flex-direction:column;gap:5px}
+.group>.cap{font-size:10px;letter-spacing:.1em;font-weight:700;text-align:center}
+.well{background:#2b2925;padding:6px;border-radius:5px;box-shadow:inset 0 3px 8px rgba(0,0,0,.7);flex:1}
+.transport{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 @media (max-width:560px){.transport{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:62px;border:0;border-radius:3px;background:linear-gradient(180deg,#f1eee8,#c8c4bc 70%,#a9a59d);box-shadow:0 5px 0 #6c6861,0 6px 6px rgba(0,0,0,.5);color:var(--engrave);transition:transform .06s,box-shadow .06s}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;border:0;border-radius:3px;background:linear-gradient(180deg,#f1eee8,#c8c4bc 70%,#a9a59d);box-shadow:0 5px 0 #6c6861,0 6px 6px rgba(0,0,0,.5);color:var(--engrave);transition:transform .06s,box-shadow .06s;min-width:0}
 .key svg{width:22px;height:22px}
-.key span{font-size:11px;font-weight:700;letter-spacing:.16em}
+.key span{font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.1em}
 .key:active,.key.down{transform:translateY(4px);box-shadow:0 1px 0 #6c6861,0 1px 2px rgba(0,0,0,.5);background:linear-gradient(180deg,#d8d4cc,#b6b2aa)}
 .key.rec svg{color:#c4271b}
+.key.wide{grid-column:span 2}
 .key:disabled{opacity:.55}
-
-/* ---------- controls ---------- */
-.controls{display:flex;gap:18px 26px;flex-wrap:wrap;align-items:center}
-.ctl{display:flex;flex-direction:column;gap:4px}
-.ctl>label,.ctl>.lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--engrave-soft)}
-.seg{display:flex;border:1px solid #8a867e;border-radius:4px;overflow:hidden}
-.seg button{background:linear-gradient(180deg,#e6e3dc,#c4c0b8);border:0;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.12em}
-.seg button+button{border-left:1px solid #8a867e}
-.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#3a3733,#55524c);color:#f0ece4}
-input[type=range]{width:130px;accent-color:#3a3733}
-.filename{font-size:12px;color:var(--engrave-soft);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg{min-height:1.4em;font-size:14px;color:var(--engrave);background:#e9e5dc;border-radius:4px;padding:7px 10px;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
-.msg[data-kind="warn"]{background:#f3dfc6;color:#5a2b0b}
+.linein{display:flex;flex-direction:column;gap:7px;width:74px}
+.linein .key{height:28px;flex-direction:row;gap:6px}
+.linein .key b{width:7px;height:7px;border-radius:50%;background:#55302a;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.linein .key.down b{background:#ff7a3a;box-shadow:0 0 6px #ff7a3a}
+.dials{display:flex;gap:14px;align-items:flex-start;padding:2px 4px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:3px}
+.dial .lbl{font-size:10px;letter-spacing:.1em;font-weight:700}
+.knob{position:relative;width:66px;height:66px;border-radius:50%;cursor:ns-resize;touch-action:none}
+.knob .ticks{position:absolute;inset:0}
+.knob .ticks i{position:absolute;left:50%;top:0;width:1.5px;height:7px;margin-left:-.75px;background:rgba(38,36,33,.75);transform-origin:50% 33px}
+.knob .ticks i.major{height:9px;width:2px;background:#26241f}
+.knob .cap{position:absolute;inset:10px;border-radius:50%;background:
+  repeating-conic-gradient(from 0deg,rgba(255,255,255,.18) 0 2deg,rgba(0,0,0,.12) 2deg 4deg),
+  radial-gradient(circle at 35% 30%,#f4f2ee,#b9b5ad 55%,#8b877f);
+  box-shadow:0 4px 6px rgba(0,0,0,.45),0 0 0 2px #5d5a54,inset 0 1px 0 rgba(255,255,255,.8)}
+.knob .cap::before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#efece6,#c3bfb7 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.knob .ptr{position:absolute;inset:10px;border-radius:50%}
+.knob .ptr::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:#c4271b}
+.knob .scale{position:absolute;inset:0;font-size:8px;font-weight:700}
+.dial .val{font-size:10px;font-family:var(--f-mono);color:var(--engrave-soft);min-height:1em}
 
 /* ---------- rack ---------- */
 .rack{display:flex;flex-direction:column;gap:14px}
@@ -141,20 +163,25 @@ input[type=range]{width:130px;accent-color:#3a3733}
 </style>
 
 <div class="room">
+  <div class="unit">
+  <div class="lid"></div>
   <section class="deck" aria-label="Cassette deck">
     <div class="cheek"></div>
     <div class="face">
+      <i class="screw-f" style="left:8px;top:8px"></i><i class="screw-f" style="right:8px;top:8px"></i><i class="screw-f" style="left:8px;bottom:8px"></i><i class="screw-f" style="right:8px;bottom:8px"></i>
       <div class="brand-row">
-        <span class="brand">FERRITE</span>
-        <span class="model">TD-15 Cassette tape deck</span>
-        <span class="spec">Type I normal · 4.76 cm/s · 2-head</span>
+        <span class="brand eng">Ferrite</span>
+        <span class="model eng">TD-15 Stereo cassette deck</span>
+        <span class="spec eng">Type I normal · 4.76 cm/s · 2-head</span>
+        <span class="power eng"><b></b>Power</span>
+        <span class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="main">
         <div class="bay">
           <div class="door"><div id="slot"></div><div class="glass"></div></div>
           <div class="bay-row">
             <button class="small-btn" id="flip" disabled>Flip tape</button>
-            <span class="hint" id="bayhint">Tap the label to write on it</span>
+            <span class="hint eng" id="bayhint" style="font-size:11px;letter-spacing:.06em;font-weight:600">Tap the label to write on it</span>
           </div>
         </div>
         <div class="panel">
@@ -168,43 +195,44 @@ input[type=range]{width:130px;accent-color:#3a3733}
               </div>
               <button class="small-btn" id="reset" title="Reset counter to 000">Reset</button>
             </div>
-            <div class="lamps">
-              <div class="lamp tape" id="l-tape"><b></b>TAPE</div>
-              <div class="lamp play" id="l-play"><b></b>PLAY</div>
-              <div class="lamp rec" id="l-rec"><b></b>REC</div>
+            <div class="lamps eng">
+              <div class="lamp tape" id="l-tape"><b></b>Tape</div>
+              <div class="lamp play" id="l-play"><b></b>Play</div>
+              <div class="lamp rec" id="l-rec"><b></b>Rec</div>
             </div>
-            <div class="tapetime" id="tapetime">--:-- / 15:00</div>
           </div>
-          <div class="map-wrap">
-            <div class="map-label"><span id="mapside">Side –</span><span>Recorded stretches</span><span>15 min</span></div>
-            <canvas id="map"></canvas>
-          </div>
+          <div class="msg" id="msg" role="status">Pick a tape from the rack below to load it.</div>
         </div>
       </div>
-      <div class="transport" role="group" aria-label="Transport">
-        <button class="key rec" id="k-rec" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span>REC</span></button>
-        <button class="key" id="k-rew" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg><span>REW</span></button>
-        <button class="key" id="k-play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>PLAY</span></button>
-        <button class="key" id="k-ff" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z" fill="currentColor"/></svg><span>F.FWD</span></button>
-        <button class="key" id="k-stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>STOP</span></button>
-        <button class="key" id="k-pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>PAUSE</span></button>
-        <button class="key" id="k-eject"><svg viewBox="0 0 24 24"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg><span>EJECT</span></button>
-      </div>
-      <div class="controls">
-        <div class="ctl"><span class="lbl">Line in</span>
-          <div class="seg"><button id="in-mic" aria-pressed="true">Mic</button><button id="in-file" aria-pressed="false">Audio file</button></div>
-        </div>
-        <div class="ctl" id="filectl" hidden><span class="lbl">Source file</span>
-          <div style="display:flex;gap:8px;align-items:center"><button class="small-btn" id="pickfile">Choose…</button><span class="filename" id="filename">None chosen</span></div>
+      <div class="strip">
+        <div class="group"><span class="cap eng">Line in</span>
+          <div class="well linein" role="group" aria-label="Line in source">
+            <button class="key" id="in-mic" aria-pressed="true"><b></b><span>MIC</span></button>
+            <button class="key" id="in-file" aria-pressed="false"><b></b><span>FILE</span></button>
+          </div>
           <input type="file" id="fileinput" accept="audio/*" hidden>
         </div>
-        <div class="ctl"><label for="reclevel">Rec level</label><input type="range" id="reclevel" min="0" max="3" step="0.05" value="1.2"></div>
-        <div class="ctl"><label for="volume">Output</label><input type="range" id="volume" min="0" max="1.5" step="0.01" value="0.9"></div>
+        <div class="group tgroup"><span class="cap eng">Transport</span>
+          <div class="well transport" role="group" aria-label="Transport">
+            <button class="key rec" id="k-rec" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span>REC</span></button>
+            <button class="key" id="k-rew" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg><span>REW</span></button>
+            <button class="key" id="k-play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>PLAY</span></button>
+            <button class="key" id="k-ff" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z" fill="currentColor"/></svg><span>F.FWD</span></button>
+            <button class="key" id="k-stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>STOP</span></button>
+            <button class="key" id="k-pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span>PAUSE</span></button>
+            <button class="key wide" id="k-eject"><svg viewBox="0 0 24 24"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg><span>EJECT</span></button>
+          </div>
+        </div>
+        <div class="dials">
+          <div class="dial"><div class="knob" id="kn-rec" role="slider" tabindex="0" aria-label="Rec level"></div><span class="lbl eng">Rec level</span></div>
+          <div class="dial"><div class="knob" id="kn-out" role="slider" tabindex="0" aria-label="Output"></div><span class="lbl eng">Output</span></div>
+        </div>
       </div>
-      <div class="msg" id="msg" role="status">Pick a tape from the rack below to load it.</div>
     </div>
     <div class="cheek r"></div>
   </section>
+  <div class="feet" aria-hidden="true"><i></i><i></i></div>
+  </div>
 
   <section class="rack" aria-label="Tape rack">
     <div class="rack-head">
@@ -239,9 +267,12 @@ function openDB(){return new Promise(res=>{try{const r=indexedDB.open("ferrite-d
   r.onsuccess=()=>{store.db=r.result;store.ok=true;res()};r.onerror=()=>res();r.onblocked=()=>res();setTimeout(res,4000)}catch(e){res()}})}
 function txp(name,mode,fn){return new Promise(res=>{if(!store.ok)return res(null);try{const t=store.db.transaction(name,mode);const out=fn(t.objectStore(name));t.oncomplete=()=>res(out instanceof IDBRequest?out.result:out);t.onerror=()=>res(null);t.onabort=()=>res(null)}catch(e){res(null)}})}
 const ckey=(id,side,i)=>id+"|"+side+"|"+String(i).padStart(3,"0");
-function metaOf(t){return {id:t.id,label:t.label,shell:t.shell,ink:t.ink,tilt:t.tilt,p:t.p,side:t.side,used:t.used,created:t.created,demo:!!t.demo}}
+function metaOf(t){return {id:t.id,labels:t.labels,shell:t.shell,ink:t.ink,tilt:t.tilt,p:t.p,side:t.side,used:t.used,created:t.created,demo:!!t.demo}}
 function saveMeta(t){if(!store.ok)return Promise.resolve();return txp("tapes","readwrite",s=>{s.put(metaOf(t))})}
-async function loadTapes(){if(!store.ok)return store.memTapes;const all=await txp("tapes","readonly",s=>s.getAll());return (all||[]).sort((a,b)=>a.created-b.created)}
+async function loadTapes(){if(!store.ok)return store.memTapes;const all=(await txp("tapes","readonly",s=>s.getAll()))||[];
+  for(const t of all){if(!t.labels){let a=t.label||"";if(t.demo)a=a.replace(/\s*side A\s*$/i,"");t.labels={A:a,B:""};delete t.label;saveMeta(t)}}
+  return all.sort((a,b)=>a.created-b.created)}
+function sideLabel(t,side){return (t.labels&&t.labels[side])||""}
 function loadSide(id,side){return new Promise(res=>{
   if(!store.ok){res(store.mem.get(id+"|"+side)||new Map());return}
   const m=new Map();try{const t=store.db.transaction("chunks","readonly");const s=t.objectStore("chunks");const range=IDBKeyRange.bound(id+"|"+side+"|",id+"|"+side+"|~");const kr=s.getAllKeys(range),vr=s.getAll(range);
@@ -260,7 +291,7 @@ let inputMode="mic",fileBuffer=null,fileName="",micStream=null;
 function ensureCtx(){
   if(ctx){if(ctx.state==="suspended")ctx.resume();return ctx}
   const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
-  out=ctx.createGain();out.gain.value=+$("#volume").value;out.connect(ctx.destination);
+  out=ctx.createGain();out.gain.value=knobs.out.get()*1.5;out.connect(ctx.destination);
   lpOut=ctx.createBiquadFilter();lpOut.type="lowpass";lpOut.frequency.value=10500;lpOut.Q.value=0.5;lpOut.connect(out);
   playBus=ctx.createGain();playBus.connect(lpOut);
   vuPlay=ctx.createAnalyser();vuPlay.fftSize=1024;playBus.connect(vuPlay);
@@ -271,7 +302,7 @@ function ensureCtx(){
   hissGain=ctx.createGain();hissGain.gain.value=0;hs.connect(hf).connect(hissGain).connect(lpOut);hs.start();
   clickBuf=ctx.createBuffer(1,Math.round(ctx.sampleRate*.08),ctx.sampleRate);{const d=clickBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   // record chain: level -> band-limit -> saturate -> wow & flutter -> capture
-  recIn=ctx.createGain();recIn.gain.value=+$("#reclevel").value;
+  recIn=ctx.createGain();recIn.gain.value=knobs.rec.get()*3;
   const hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=70;
   const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=7200;lp.Q.value=.6;
   const mid=ctx.createBiquadFilter();mid.type="peaking";mid.frequency.value=180;mid.gain.value=2.5;mid.Q.value=.8;
@@ -330,6 +361,7 @@ const D={tape:null,side:"A",chunks:new Map(),dirty:new Set(),mode:"stop",paused:
 try{D.counter=+localStorage.getItem("ferrite-counter")||0}catch(e){}
 let tapes=[];let sched=null,rs=null,saveTimer=null;
 
+function counterAt(pos){const k=(RMAX*RMAX-HUB*HUB)/(SIDE_SEC*TAPE_V),r=Math.sqrt(HUB*HUB+k*pos*TAPE_V);return GEAR*(r-HUB)/(Math.PI*k)}
 function curPos(){
   if((D.mode==="play"||D.mode==="rec")&&!D.paused&&ctx)return clamp(D.anchorPos+Math.max(0,ctx.currentTime-D.anchorT),0,SIDE_SEC);
   return D.pos}
@@ -408,11 +440,11 @@ async function doRec(){
   D.anchorPos=D.pos;D.anchorT=ctx.currentTime;
   if(inputMode==="file")startFileSource();
   saveTimer=setInterval(saveDirty,3000);
-  say("Recording on side "+D.side+" from "+fmt(D.pos)+". Anything already here is being recorded over.");setKeys()}
+  say("Recording on side "+D.side+". Anything already on this stretch of tape is being recorded over.");setKeys()}
 function doStop(){
   if(!D.tape){if(ctx)clunk("soft");return}
   ensureCtx();const was=D.mode;haltMotion();clunk(was==="rec"?"heavy":"key");setKeys();syncTapePos();saveMeta(D.tape);renderRackUsage();
-  if(was!=="stop")say("Stopped at "+fmt(D.pos)+" on side "+D.side+".")}
+  if(was!=="stop")say("Stopped.")}
 function doWind(dir){
   ensureCtx(); if(!needTape())return;
   const m=dir>0?"ff":"rew"; if(D.mode===m)return;
@@ -447,13 +479,13 @@ async function loadTape(t){
   D.loading=true;D.tape=t;D.side=t.side||"A";D.pos=D.side==="A"?t.p:SIDE_SEC-t.p;D.lastP=D.pos;
   renderDeck(true);renderRack();say("Loading…");
   D.chunks=await loadSide(t.id,D.side);D.loading=false;clunk("heavy");setKeys();
-  say("Loaded “"+(t.label||"untitled")+"”, side "+D.side+" at "+fmt(D.pos)+".")}
+  D.counter=counterAt(D.pos);say("Loaded “"+(sideLabel(t,D.side)||"untitled")+"”, side "+D.side+". The counter shows where the tape was left.")}
 async function flipTape(){
   if(!D.tape||D.loading)return; ensureCtx();
   haltMotion();await saveDirty();clunk("heavy");
   D.side=D.side==="A"?"B":"A";D.pos=SIDE_SEC-D.pos;D.lastP=D.pos;syncTapePos();saveMeta(D.tape);
   D.loading=true;renderDeck(true);D.chunks=await loadSide(D.tape.id,D.side);D.loading=false;setKeys();
-  say("Flipped to side "+D.side+", "+fmt(D.pos)+" in.")}
+  D.counter=counterAt(D.pos);say("Flipped to side "+D.side+".")}
 
 async function saveDirty(){
   if(!D.tape||!D.dirty.size)return;
@@ -471,7 +503,6 @@ function setKeys(){
   $("#l-play").classList.toggle("on",m==="play"&&!D.paused);
   $("#l-tape").classList.toggle("on",!!D.tape);
   $("#flip").disabled=!D.tape||D.loading;
-  $("#mapside").textContent=D.tape?"Side "+D.side:"Side –";
 }
 
 function fitCanvas(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return {w,h}}
@@ -500,8 +531,8 @@ function cassetteEl(t,side,opts){
   const lab=document.createElement("div");lab.className="c-label";
   const sd=document.createElement("div");sd.className="c-side";sd.textContent=side;
   const meta=document.createElement("div");meta.className="c-meta";meta.textContent="C-30";
-  const title=document.createElement("button");title.type="button";title.className="c-title"+(t.label?"":" blank");title.textContent=t.label||"write a label…";
-  title.title="Write on the label";title.addEventListener("click",ev=>{ev.stopPropagation();editLabel(t,lab,title)});
+  const title=document.createElement("button");title.type="button";const lt=sideLabel(t,side);title.className="c-title"+(lt?"":" blank");title.textContent=lt||"write a label…";
+  title.title="Write on the label";title.addEventListener("click",ev=>{ev.stopPropagation();editLabel(t,side,lab,title)});
   const stripe=document.createElement("div");stripe.className="stripe";
   lab.append(sd,meta,title,stripe);
   const win=document.createElement("div");win.className="c-window";const cv=document.createElement("canvas");win.append(cv);
@@ -509,10 +540,10 @@ function cassetteEl(t,side,opts){
   el.append(lab,win,mouth);
   el.reelCanvas=cv;
   return el}
-function editLabel(t,lab,titleEl){
-  const inp=document.createElement("input");inp.className="c-title-input";inp.value=t.label||"";inp.maxLength=40;inp.setAttribute("aria-label","Tape label");inp.placeholder="write here";
+function editLabel(t,side,lab,titleEl){
+  const inp=document.createElement("input");inp.className="c-title-input";inp.value=sideLabel(t,side);inp.maxLength=40;inp.setAttribute("aria-label","Label for side "+side);inp.placeholder="write here";
   titleEl.replaceWith(inp);inp.focus();inp.select();let done=false;
-  const commit=save=>{if(done)return;done=true;if(save){t.label=inp.value.trim();saveMeta(t)}renderRack();if(D.tape===t)renderDeck()};
+  const commit=save=>{if(done)return;done=true;if(save){t.labels=Object.assign({A:"",B:""},t.labels);t.labels[side]=inp.value.trim();saveMeta(t)}renderRack();if(D.tape===t)renderDeck()};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter")commit(true);else if(e.key==="Escape")commit(false);e.stopPropagation()});
   inp.addEventListener("blur",()=>commit(true));inp.addEventListener("click",e=>e.stopPropagation())}
 
@@ -527,8 +558,8 @@ function renderRack(){
   const shelf=$("#shelf");shelf.textContent="";
   for(const t of tapes){
     const sl=document.createElement("div");sl.className="slot";sl.dataset.id=t.id;
-    if(D.tape===t){sl.classList.add("in-deck");const gh=document.createElement("div");gh.className="ghost";gh.innerHTML="<div>In the deck<em></em></div>";gh.querySelector("em").textContent=t.label||"untitled";sl.append(gh)}
-    else{const c=cassetteEl(t,t.side||"A");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Load tape "+(t.label||"untitled"));
+    if(D.tape===t){sl.classList.add("in-deck");const gh=document.createElement("div");gh.className="ghost";gh.innerHTML="<div>In the deck<em></em></div>";gh.querySelector("em").textContent=sideLabel(t,D.side)||"untitled";sl.append(gh)}
+    else{const c=cassetteEl(t,t.side||"A");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Load tape "+(sideLabel(t,t.side||"A")||"untitled"));
       c.addEventListener("click",()=>loadTape(t));c.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===c)loadTape(t)});sl.append(c);
       requestAnimationFrame(()=>drawReels(c.reelCanvas,t.side==="B"?1-t.p/SIDE_SEC:t.p/SIDE_SEC,t.p*.7,t.p*1.1))}
     const u=document.createElement("div");u.className="usage";sl.append(u);
@@ -574,14 +605,6 @@ function drawVU(dt){
   const a=ang(needle);g.strokeStyle="#151210";g.lineWidth=Math.max(1.2,h*.014);g.beginPath();g.moveTo(cx+Math.cos(a)*h*.3,cy+Math.sin(a)*h*.3);g.lineTo(cx+Math.cos(a)*(R+h*.04),cy+Math.sin(a)*(R+h*.04));g.stroke();
   g.fillStyle="rgba(0,0,0,.12)";g.fillRect(0,h*.9,w,h*.1);
 }
-/* tape map */
-const map=$("#map");
-function drawMap(p){
-  const {w,h}=fitCanvas(map),g=map.getContext("2d");g.fillStyle="#2a1b11";g.fillRect(0,0,w,h);
-  if(D.tape){g.fillStyle="#d9a440";const cw=w/NCHUNK;for(const i of D.chunks.keys())g.fillRect(Math.floor(i*cw),h*.2,Math.ceil(cw),h*.6);
-    g.fillStyle="rgba(255,255,255,.25)";for(let m=1;m<15;m++)g.fillRect(Math.round(m/15*w),0,1,h*.25);
-    const x=p/SIDE_SEC*w;g.fillStyle="#ff4a3a";g.fillRect(Math.round(x)-1,0,3,h)}}
-
 /* main loop */
 let last=performance.now();
 function frame(now){
@@ -595,8 +618,8 @@ function frame(now){
     const rL=Math.sqrt(HUB*HUB+(1-f)*(RMAX*RMAX-HUB*HUB)),rR=Math.sqrt(HUB*HUB+f*(RMAX*RMAX-HUB*HUB));
     D.angL-=dp*TAPE_V/rL;D.angR-=dp*TAPE_V/rR;D.counter+=dp*TAPE_V/rR/(2*Math.PI)*GEAR;
     if(D.canvas&&!D.loading)drawReels(D.canvas,f,D.angL,D.angR);
-    $("#tapetime").textContent=fmt(p)+" / 15:00"}else $("#tapetime").textContent="--:-- / 15:00";
-  drawCounter(D.counter);drawVU(dt);drawMap(p);
+  }
+  drawCounter(D.counter);drawVU(dt);
   requestAnimationFrame(frame)}
 setInterval(()=>{if(D.mode==="play"&&!D.paused)schedule()},200);
 setInterval(()=>{try{localStorage.setItem("ferrite-counter",String(Math.round(D.counter*10)/10))}catch(e){}},2000);
@@ -604,22 +627,43 @@ const persist=()=>{if(D.tape){if(D.mode==="play"||D.mode==="rec")D.pos=D.mode===
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
 window.addEventListener("pagehide",persist);
 
+/* ================= rotary dials ================= */
+function Knob(el,key,initial,onChange){
+  let v=initial;try{const st=localStorage.getItem(key);if(st!==null&&!isNaN(+st))v=clamp(+st,0,1)}catch(e){}
+  const ticks=document.createElement("div");ticks.className="ticks";
+  for(let i=0;i<=10;i++){const t=document.createElement("i");if(i%5===0)t.className="major";t.style.transform="rotate("+(-135+i*27)+"deg)";ticks.append(t)}
+  const cap=document.createElement("div");cap.className="cap";const ptr=document.createElement("div");ptr.className="ptr";
+  el.append(ticks,cap,ptr);el.setAttribute("aria-valuemin","0");el.setAttribute("aria-valuemax","10");
+  const paint=()=>{ptr.style.transform="rotate("+(-135+v*270)+"deg)";el.setAttribute("aria-valuenow",(v*10).toFixed(1));el.setAttribute("aria-valuetext",(v*10).toFixed(1)+" of 10")};
+  const set=nv=>{v=clamp(nv,0,1);paint();onChange(v);try{localStorage.setItem(key,String(v))}catch(e){}};
+  let drag=null;
+  el.addEventListener("pointerdown",e=>{drag={y:e.clientY,x:e.clientX,v};el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener("pointermove",e=>{if(!drag)return;set(drag.v+((drag.y-e.clientY)+(e.clientX-drag.x))/180)});
+  const end=()=>{drag=null};el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  el.addEventListener("wheel",e=>{e.preventDefault();set(v-Math.sign(e.deltaY)*.03)},{passive:false});
+  el.addEventListener("keydown",e=>{const st={ArrowUp:.05,ArrowRight:.05,ArrowDown:-.05,ArrowLeft:-.05,PageUp:.2,PageDown:-.2}[e.key];
+    if(st!==undefined){e.preventDefault();set(v+st)}else if(e.key==="Home"){e.preventDefault();set(0)}else if(e.key==="End"){e.preventDefault();set(1)}});
+  el.addEventListener("dblclick",()=>set(initial));
+  paint();return {get:()=>v}}
+const knobs={
+  rec:Knob($("#kn-rec"),"ferrite-rec",.4,v=>{if(recIn)recIn.gain.setTargetAtTime(v*3,ctx.currentTime,.02)}),
+  out:Knob($("#kn-out"),"ferrite-out",.6,v=>{if(out)out.gain.setTargetAtTime(v*1.5,ctx.currentTime,.02)})};
+
 /* ================= wiring ================= */
 $("#k-play").onclick=doPlay;$("#k-rec").onclick=doRec;$("#k-stop").onclick=doStop;$("#k-pause").onclick=togglePause;
 $("#k-ff").onclick=()=>doWind(1);$("#k-rew").onclick=()=>doWind(-1);$("#k-eject").onclick=()=>doEject();
 $("#flip").onclick=flipTape;$("#reset").onclick=()=>{D.counter=0;if(ctx)clunk("soft")};
-$("#volume").oninput=e=>{if(out)out.gain.value=+e.target.value};
-$("#reclevel").oninput=e=>{if(recIn)recIn.gain.value=+e.target.value};
-function setInput(m){inputMode=m;$("#in-mic").setAttribute("aria-pressed",m==="mic");$("#in-file").setAttribute("aria-pressed",m==="file");$("#filectl").hidden=m!=="file"}
-$("#in-mic").onclick=()=>setInput("mic");$("#in-file").onclick=()=>setInput("file");
-$("#pickfile").onclick=()=>$("#fileinput").click();
-$("#fileinput").onchange=async e=>{const f=e.target.files[0];if(!f)return;ensureCtx();$("#filename").textContent="Reading…";
-  try{const ab=await f.arrayBuffer();fileBuffer=await ctx.decodeAudioData(ab);fileName=f.name;$("#filename").textContent=f.name+" ("+fmt(fileBuffer.duration)+")";say("Source ready. Press REC to record it onto the tape in real time.")}
-  catch(err){fileBuffer=null;$("#filename").textContent="None chosen";say("That file couldn't be read as audio. Try an MP3, WAV or M4A.","warn")}};
-$("#newtape").onclick=async()=>{const t=newTape("");tapes.push(t);if(!store.ok)store.memTapes=tapes;await saveMeta(t);renderRack();
+function setInput(m){inputMode=m;for(const [id,on] of [["#in-mic",m==="mic"],["#in-file",m==="file"]]){$(id).classList.toggle("down",on);$(id).setAttribute("aria-pressed",on?"true":"false")}}
+$("#in-mic").onclick=()=>{ensureCtx();clunk("soft");setInput("mic");say("Line in: microphone.")};
+$("#in-file").onclick=()=>{ensureCtx();clunk("soft");setInput("file");$("#fileinput").click();if(!fileBuffer)say("Choose a sound file to record from.")};
+setInput("mic");
+$("#fileinput").onchange=async e=>{const f=e.target.files[0];if(!f)return;ensureCtx();say("Reading the file…");
+  try{const ab=await f.arrayBuffer();fileBuffer=await ctx.decodeAudioData(ab);fileName=f.name;say("Line in: “"+f.name+"”. Press REC to record it onto the tape in real time.")}
+  catch(err){fileBuffer=null;say("That file couldn't be read as audio. Try an MP3, WAV or M4A.","warn")}};
+$("#newtape").onclick=async()=>{const t=newTape({A:"",B:""});tapes.push(t);if(!store.ok)store.memTapes=tapes;await saveMeta(t);renderRack();
   const sl=document.querySelector('.slot[data-id="'+t.id+'"] .c-title');if(sl){sl.scrollIntoView({block:"nearest",behavior:"smooth"});sl.click()}};
 
-function newTape(label,extra){return Object.assign({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label,shell:Math.floor(Math.random()*SHELLS.length),ink:Math.floor(Math.random()*INKS.length),
+function newTape(labels,extra){return Object.assign({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),labels,shell:Math.floor(Math.random()*SHELLS.length),ink:Math.floor(Math.random()*INKS.length),
   tilt:+(Math.random()*4-2.5).toFixed(1),p:0,side:"A",used:{A:[],B:[]},created:Date.now()},extra||{})}
 
 /* demo tape: a short tune already recorded at the start of side A */
@@ -644,10 +688,10 @@ async function init(){
   if(!store.ok)$("#foot").textContent="This browser isn't letting the deck save, so tapes last only until you close the page.";
   tapes=await loadTapes();
   if(!tapes.length){
-    const demo=newTape("demo tune ♪ side A",{shell:1,ink:0,tilt:-2,demo:true,created:Date.now()-3});
+    const demo=newTape({A:"demo tune ♪",B:""},{shell:1,ink:0,tilt:-2,demo:true,created:Date.now()-3});
     const m=makeDemo();demo.used.A=[...m.keys()];
-    const a=newTape("voice notes",{shell:0,ink:2,tilt:1,created:Date.now()-2});
-    const b=newTape("songs for the drive",{shell:3,ink:1,tilt:-1,created:Date.now()-1});
+    const a=newTape({A:"voice notes",B:""},{shell:0,ink:2,tilt:1,created:Date.now()-2});
+    const b=newTape({A:"songs for the drive",B:"more songs"},{shell:3,ink:1,tilt:-1,created:Date.now()-1});
     tapes=[demo,a,b];if(!store.ok)store.memTapes=tapes;
     await putChunks(demo.id,"A",[...m.entries()],m);for(const t of tapes)await saveMeta(t)}
   renderDeck();renderRack();setKeys();requestAnimationFrame(frame)}
