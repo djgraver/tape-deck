@@ -48,10 +48,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .power{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;font-weight:700}
 .power b{width:9px;height:9px;border-radius:50%;background:var(--lamp-rec);box-shadow:0 0 8px var(--lamp-rec),inset 0 1px 1px rgba(255,255,255,.5)}
 .vents{display:flex;gap:4px}.vents i{width:3px;height:16px;border-radius:2px;background:#2d2b28;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.6)}
-.main{display:grid;grid-template-columns:minmax(0,min(54%,max(300px,calc((100vh - 330px)*1.55)))) minmax(0,1fr);gap:22px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,min(58%,max(300px,calc((100vh - 300px)*1.55)))) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:760px){.main{grid-template-columns:1fr}.vents{display:none}}
 
-.bay{display:flex;flex-direction:column;gap:8px}
+.bay{display:flex;flex-direction:row;gap:8px;align-items:stretch}.bay .door{flex:1;min-width:0}
+.flip{width:26px;flex:none;border:0;border-radius:3px;background:linear-gradient(90deg,#f1eee8,#c8c4bc 70%,#a9a59d);box-shadow:3px 0 0 #6c6861,3px 2px 5px rgba(0,0,0,.45);color:var(--engrave);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 0}
+.flip span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-ui);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.flip svg{width:14px;height:14px}
+.flip:active{transform:translateX(2px);box-shadow:1px 0 0 #6c6861}
+.flip:disabled{opacity:.5;cursor:default}
 .door{position:relative;background:linear-gradient(180deg,#16130f,#0d0b09);border-radius:6px;padding:4.5% 5%;box-shadow:0 0 0 2px #77736b,0 0 0 4px #e3e0d9,inset 0 6px 18px rgba(0,0,0,.8);aspect-ratio:1.55;display:grid;place-items:center;overflow:hidden}
 .door .glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10) 0 18%,transparent 18% 60%,rgba(255,255,255,.05) 60% 64%,transparent 64%),linear-gradient(180deg,rgba(40,30,20,.25),rgba(0,0,0,.35))}
 #slot{width:100%;display:grid;place-items:center}
@@ -84,11 +89,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 @media (prefers-reduced-motion:reduce){.cassette.inserting{animation:none}}
 
 /* ---------- right panel ---------- */
-.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{display:flex;flex-direction:row;gap:14px;min-width:0;align-items:stretch}
+.panel .meter-box{flex:1;min-width:0;max-width:300px;align-self:start}
+.cap{font-size:10px;letter-spacing:.1em;font-weight:700;text-align:center}
 .meter-box{background:linear-gradient(180deg,#1b1916,#0f0e0c);border-radius:6px;padding:8px;box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 2px #8a867e}
 #vu{width:100%;aspect-ratio:2.3;display:block;border-radius:3px}
-.readouts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.counter-wrap{display:flex;align-items:center;gap:8px}
+.readouts{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+.counter-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
 .counter{display:flex;gap:2px;background:#0d0c0b;padding:4px 5px;border-radius:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.9),0 0 0 1px #6f6b64}
 .drum{width:1.15em;height:1.25em;overflow:hidden;font-family:var(--f-mono);font-size:26px;color:#efeae0;background:linear-gradient(180deg,#000,#2a2724 30%,#2a2724 70%,#000);border-radius:2px;text-align:center}
 .drum .strip{display:flex;flex-direction:column;line-height:1.25em;will-change:transform}
@@ -101,12 +108,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .lamp.on.tape b{background:var(--lamp-amber);box-shadow:0 0 10px var(--lamp-amber)}
 .lamp.blink b{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-.msg{min-height:2.9em;font-size:13px;line-height:1.4;color:#e8d9b8;background:#14120f;border-radius:4px;padding:7px 10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 2px #8a867e;font-family:var(--f-ui);letter-spacing:.02em}
-.msg[data-kind="warn"]{color:#ffb27a}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;max-width:min(520px,calc(100% - 32px));background:#14120f;color:#ffcf9a;border-radius:6px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px #4a4239}
 
 /* ---------- lower control strip: line-in keys | transport | dials ---------- */
-.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:stretch}
-@media (max-width:760px){.strip{grid-template-columns:auto 1fr}.strip .tgroup{grid-column:1/-1;grid-row:1}.dials{justify-content:center;align-self:center}}
+.ctrls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:stretch}
+@media (max-width:760px){.ctrls{grid-template-columns:auto 1fr}.ctrls .tgroup{grid-column:1/-1;grid-row:1}.dials{justify-content:center;align-self:center}}
 .group{display:flex;flex-direction:column;gap:5px}
 .group>.cap{font-size:10px;letter-spacing:.1em;font-weight:700;text-align:center}
 .well{background:#2b2925;padding:6px;border-radius:5px;box-shadow:inset 0 3px 8px rgba(0,0,0,.7);flex:1}
@@ -162,6 +168,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .foot{color:var(--muted);font-size:13px;max-width:70ch;line-height:1.5}
 </style>
 
+<div class="toast" id="msg" role="status" hidden></div>
 <div class="room">
   <div class="unit">
   <div class="lid"></div>
@@ -179,21 +186,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
       <div class="main">
         <div class="bay">
           <div class="door"><div id="slot"></div><div class="glass"></div></div>
-          <div class="bay-row">
-            <button class="small-btn" id="flip" disabled>Flip tape</button>
-            <span class="hint eng" id="bayhint" style="font-size:11px;letter-spacing:.06em;font-weight:600">Tap the label to write on it</span>
-          </div>
+          <button class="flip" id="flip" disabled aria-label="Flip tape to the other side"><span>Flip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10H4l5 6 5-6h-3V4zM17 20V10h3l-5-6-5 6h3v10z" fill="currentColor"/></svg></button>
         </div>
         <div class="panel">
           <div class="meter-box"><canvas id="vu" aria-label="Level meter"></canvas></div>
           <div class="readouts">
-            <div class="counter-wrap">
+            <div class="counter-wrap"><span class="cap eng">Counter</span>
               <div class="counter" aria-label="Tape counter" id="counter">
                 <div class="drum"><div class="strip"></div></div>
                 <div class="drum"><div class="strip"></div></div>
                 <div class="drum"><div class="strip"></div></div>
               </div>
-              <button class="small-btn" id="reset" title="Reset counter to 000">Reset</button>
             </div>
             <div class="lamps eng">
               <div class="lamp tape" id="l-tape"><b></b>Tape</div>
@@ -201,10 +204,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
               <div class="lamp rec" id="l-rec"><b></b>Rec</div>
             </div>
           </div>
-          <div class="msg" id="msg" role="status">Pick a tape from the rack below to load it.</div>
         </div>
       </div>
-      <div class="strip">
+      <div class="ctrls">
         <div class="group"><span class="cap eng">Line in</span>
           <div class="well linein" role="group" aria-label="Line in source">
             <button class="key" id="in-mic" aria-pressed="true"><b></b><span>MIC</span></button>
@@ -258,7 +260,7 @@ const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const msgEl=$("#msg");
-function say(t,kind){msgEl.textContent=t;msgEl.dataset.kind=kind||""}
+let toastT=0;function say(t,kind){if(kind!=="warn")return;msgEl.textContent=t;msgEl.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{msgEl.hidden=true},5000)}
 
 /* ================= storage ================= */
 const store={db:null,ok:false,mem:new Map(),memTapes:[]};
@@ -286,7 +288,7 @@ async function deleteTapeData(id){
   await txp("tapes","readwrite",s=>{s.delete(id)})}
 
 /* ================= audio ================= */
-let ctx=null,out,playBus,lpOut,vuPlay,vuRec,recIn,hissGain,motor=null,clickBuf=null,proc,monitor,micSrc=null,fileSrcNode=null;
+let ctx=null,noiseBuf=null,out,playBus,lpOut,vuPlay,vuRec,recIn,hissGain,motor=null,clickBuf=null,proc,monitor,micSrc=null,fileSrcNode=null;
 let inputMode="mic",fileBuffer=null,fileName="",micStream=null;
 function ensureCtx(){
   if(ctx){if(ctx.state==="suspended")ctx.resume();return ctx}
@@ -298,7 +300,7 @@ function ensureCtx(){
   // tape hiss bed while the tape is moving past the play head
   const nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);let b0=0,b1=0;
   for(let i=0;i<nd.length;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;nd[i]=(b0+b1+w*.1848)*.25+w*.12}
-  const hs=ctx.createBufferSource();hs.buffer=nb;hs.loop=true;const hf=ctx.createBiquadFilter();hf.type="highpass";hf.frequency.value=1500;
+  noiseBuf=nb;const hs=ctx.createBufferSource();hs.buffer=nb;hs.loop=true;const hf=ctx.createBiquadFilter();hf.type="highpass";hf.frequency.value=1500;
   hissGain=ctx.createGain();hissGain.gain.value=0;hs.connect(hf).connect(hissGain).connect(lpOut);hs.start();
   clickBuf=ctx.createBuffer(1,Math.round(ctx.sampleRate*.08),ctx.sampleRate);{const d=clickBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   // record chain: level -> band-limit -> saturate -> wow & flutter -> capture
@@ -327,12 +329,21 @@ function clunk(kind){ if(!ctx)return; const t=ctx.currentTime+0.005;
   hit(t,heavy?1600:2800,soft?.2:.6,.035);
   if(!soft)hit(t+(heavy?.055:.04),heavy?900:2100,heavy?.45:.25,.05);
 }
-function motorOn(){ if(!ctx||motor)return; const n=ctx.createBufferSource();n.buffer=clickBuf;n.loop=true;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=2.5;bp.frequency.value=300;
-  const g=ctx.createGain();g.gain.value=0;const o=ctx.createOscillator();o.type="triangle";o.frequency.value=40;const og=ctx.createGain();og.gain.value=0;
-  n.connect(bp).connect(g).connect(out);o.connect(og).connect(out);n.start();o.start();motor={n,bp,g,o,og};
-  g.gain.setTargetAtTime(.05,ctx.currentTime,.2);og.gain.setTargetAtTime(.012,ctx.currentTime,.2)}
-function motorUpdate(speed){ if(!motor)return; const k=speed/WIND_X; motor.bp.frequency.setTargetAtTime(250+k*900,ctx.currentTime,.05);motor.o.frequency.setTargetAtTime(35+k*95,ctx.currentTime,.05)}
-function motorOff(){ if(!motor)return; const m=motor;motor=null;const t=ctx.currentTime;m.g.gain.setTargetAtTime(0,t,.06);m.og.gain.setTargetAtTime(0,t,.06);setTimeout(()=>{try{m.n.stop();m.o.stop()}catch(e){}},500)}
+function motorOn(){ if(!ctx||motor)return; const t=ctx.currentTime;
+  const bus=ctx.createGain();bus.gain.value=0;bus.connect(out);
+  // spool whirr: band of noise, throbbing at the reel's rotation rate
+  const n=ctx.createBufferSource();n.buffer=noiseBuf;n.loop=true;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.4;bp.frequency.value=380;
+  const am=ctx.createGain();am.gain.value=.75;const lfo=ctx.createOscillator();lfo.frequency.value=6;const lg=ctx.createGain();lg.gain.value=.25;lfo.connect(lg).connect(am.gain);
+  const ng=ctx.createGain();ng.gain.value=.55;n.connect(bp).connect(am).connect(ng).connect(bus);
+  // motor whine
+  const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=80;const ol=ctx.createBiquadFilter();ol.type="lowpass";ol.frequency.value=700;const og=ctx.createGain();og.gain.value=.12;o.connect(ol).connect(og).connect(bus);
+  const hum=ctx.createOscillator();hum.frequency.value=48;const hg=ctx.createGain();hg.gain.value=.18;hum.connect(hg).connect(bus);
+  n.start(t);lfo.start(t);o.start(t);hum.start(t);
+  bus.gain.setTargetAtTime(.16,t,.25);motor={bus,bp,lfo,o,hum,stops:[n,lfo,o,hum]}}
+function motorUpdate(speed){ if(!motor)return; const k=speed/WIND_X,t=ctx.currentTime;
+  motor.bp.frequency.setTargetAtTime(300+k*1100,t,.08);motor.o.frequency.setTargetAtTime(70+k*170,t,.08);motor.hum.frequency.setTargetAtTime(45+k*25,t,.08);
+  const f=D.pos/SIDE_SEC,r=Math.sqrt(HUB*HUB+(D.mode==="ff"?f:1-f)*(RMAX*RMAX-HUB*HUB));motor.lfo.frequency.setTargetAtTime(Math.max(1,speed*TAPE_V/(2*Math.PI*r)),t,.1)}
+function motorOff(){ if(!motor)return; const m=motor;motor=null;m.bus.gain.setTargetAtTime(0,ctx.currentTime,.07);setTimeout(()=>{for(const x of m.stops){try{x.stop()}catch(e){}}m.bus.disconnect()},600)}
 function hiss(on){ if(hissGain)hissGain.gain.setTargetAtTime(on?.012:0,ctx.currentTime,.05)}
 
 /* tape character generator, shared by the recorder and the demo tape */
@@ -358,10 +369,8 @@ function headSound(kind){
 
 /* ================= deck state ================= */
 const D={tape:null,side:"A",chunks:new Map(),dirty:new Set(),mode:"stop",paused:false,pos:0,anchorPos:0,anchorT:0,wind:0,lastP:0,angL:0,angR:0,counter:0,canvas:null,loading:false};
-try{D.counter=+localStorage.getItem("ferrite-counter")||0}catch(e){}
 let tapes=[];let sched=null,rs=null,saveTimer=null;
 
-function counterAt(pos){const k=(RMAX*RMAX-HUB*HUB)/(SIDE_SEC*TAPE_V),r=Math.sqrt(HUB*HUB+k*pos*TAPE_V);return GEAR*(r-HUB)/(Math.PI*k)}
 function curPos(){
   if((D.mode==="play"||D.mode==="rec")&&!D.paused&&ctx)return clamp(D.anchorPos+Math.max(0,ctx.currentTime-D.anchorT),0,SIDE_SEC);
   return D.pos}
@@ -479,13 +488,13 @@ async function loadTape(t){
   D.loading=true;D.tape=t;D.side=t.side||"A";D.pos=D.side==="A"?t.p:SIDE_SEC-t.p;D.lastP=D.pos;
   renderDeck(true);renderRack();say("Loading…");
   D.chunks=await loadSide(t.id,D.side);D.loading=false;clunk("heavy");setKeys();
-  D.counter=counterAt(D.pos);say("Loaded “"+(sideLabel(t,D.side)||"untitled")+"”, side "+D.side+". The counter shows where the tape was left.")}
+  say("Loaded “"+(sideLabel(t,D.side)||"untitled")+"”, side "+D.side+". The counter shows where the tape was left.")}
 async function flipTape(){
   if(!D.tape||D.loading)return; ensureCtx();
   haltMotion();await saveDirty();clunk("heavy");
   D.side=D.side==="A"?"B":"A";D.pos=SIDE_SEC-D.pos;D.lastP=D.pos;syncTapePos();saveMeta(D.tape);
   D.loading=true;renderDeck(true);D.chunks=await loadSide(D.tape.id,D.side);D.loading=false;setKeys();
-  D.counter=counterAt(D.pos);say("Flipped to side "+D.side+".")}
+  say("Flipped to side "+D.side+".")}
 
 async function saveDirty(){
   if(!D.tape||!D.dirty.size)return;
@@ -531,8 +540,8 @@ function cassetteEl(t,side,opts){
   const lab=document.createElement("div");lab.className="c-label";
   const sd=document.createElement("div");sd.className="c-side";sd.textContent=side;
   const meta=document.createElement("div");meta.className="c-meta";meta.textContent="C-30";
-  const title=document.createElement("button");title.type="button";const lt=sideLabel(t,side);title.className="c-title"+(lt?"":" blank");title.textContent=lt||"write a label…";
-  title.title="Write on the label";title.addEventListener("click",ev=>{ev.stopPropagation();editLabel(t,side,lab,title)});
+  const title=document.createElement("button");title.type="button";const lt=sideLabel(t,side);title.className="c-title";title.textContent=lt;if(opts&&opts.inDeck){title.disabled=true;title.style.cursor="default"}
+  title.title="Write on the label";if(!(opts&&opts.inDeck))title.addEventListener("click",ev=>{ev.stopPropagation();editLabel(t,side,lab,title)});
   const stripe=document.createElement("div");stripe.className="stripe";
   lab.append(sd,meta,title,stripe);
   const win=document.createElement("div");win.className="c-window";const cv=document.createElement("canvas");win.append(cv);
@@ -541,7 +550,7 @@ function cassetteEl(t,side,opts){
   el.reelCanvas=cv;
   return el}
 function editLabel(t,side,lab,titleEl){
-  const inp=document.createElement("input");inp.className="c-title-input";inp.value=sideLabel(t,side);inp.maxLength=40;inp.setAttribute("aria-label","Label for side "+side);inp.placeholder="write here";
+  const inp=document.createElement("input");inp.className="c-title-input";inp.value=sideLabel(t,side);inp.maxLength=40;inp.setAttribute("aria-label","Label for side "+side);
   titleEl.replaceWith(inp);inp.focus();inp.select();let done=false;
   const commit=save=>{if(done)return;done=true;if(save){t.labels=Object.assign({A:"",B:""},t.labels);t.labels[side]=inp.value.trim();saveMeta(t)}renderRack();if(D.tape===t)renderDeck()};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter")commit(true);else if(e.key==="Escape")commit(false);e.stopPropagation()});
@@ -549,8 +558,8 @@ function editLabel(t,side,lab,titleEl){
 
 function renderDeck(anim){
   const slot=$("#slot");slot.textContent="";
-  if(!D.tape){const e=document.createElement("div");e.className="empty-bay";e.innerHTML="No tape<br>Choose one from the rack";slot.append(e);D.canvas=null;$("#bayhint").textContent="";return}
-  const el=cassetteEl(D.tape,D.side);if(anim)el.classList.add("inserting");slot.append(el);D.canvas=el.reelCanvas;$("#bayhint").textContent="Tap the label to write on it";
+  if(!D.tape){const e=document.createElement("div");e.className="empty-bay";e.innerHTML="No tape<br>Choose one from the rack";slot.append(e);D.canvas=null;return}
+  const el=cassetteEl(D.tape,D.side,{inDeck:true});if(anim)el.classList.add("inserting");slot.append(el);D.canvas=el.reelCanvas;
   requestAnimationFrame(()=>D.canvas&&drawReels(D.canvas,D.pos/SIDE_SEC,D.angL,D.angR))}
 function usageText(t,s){const n=(t.used&&t.used[s]||[]).length;return n?("~"+fmt(n*4)+" used"):"blank"}
 function renderRackUsage(){ document.querySelectorAll(".slot[data-id]").forEach(sl=>{const t=tapes.find(x=>x.id===sl.dataset.id);const u=sl.querySelector(".usage");if(t&&u)u.innerHTML="<span>A · "+usageText(t,"A")+"</span><span>B · "+usageText(t,"B")+"</span>"}) }
@@ -558,7 +567,7 @@ function renderRack(){
   const shelf=$("#shelf");shelf.textContent="";
   for(const t of tapes){
     const sl=document.createElement("div");sl.className="slot";sl.dataset.id=t.id;
-    if(D.tape===t){sl.classList.add("in-deck");const gh=document.createElement("div");gh.className="ghost";gh.innerHTML="<div>In the deck<em></em></div>";gh.querySelector("em").textContent=sideLabel(t,D.side)||"untitled";sl.append(gh)}
+    if(D.tape===t){sl.classList.add("in-deck");const gh=document.createElement("div");gh.className="ghost";gh.innerHTML="<div>In the deck<em></em></div>";gh.querySelector("em").textContent=sideLabel(t,D.side);sl.append(gh)}
     else{const c=cassetteEl(t,t.side||"A");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Load tape "+(sideLabel(t,t.side||"A")||"untitled"));
       c.addEventListener("click",()=>loadTape(t));c.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target===c)loadTape(t)});sl.append(c);
       requestAnimationFrame(()=>drawReels(c.reelCanvas,t.side==="B"?1-t.p/SIDE_SEC:t.p/SIDE_SEC,t.p*.7,t.p*1.1))}
@@ -566,7 +575,8 @@ function renderRack(){
     const btns=document.createElement("div");btns.className="slot-btns";
     if(D.tape!==t){const lb=document.createElement("button");lb.className="btn-dark";lb.textContent="Load";lb.onclick=()=>loadTape(t);btns.append(lb)}
     else{const eb=document.createElement("button");eb.className="btn-dark";eb.textContent="Eject";eb.onclick=()=>doEject();btns.append(eb)}
-    const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>{const tl=(D.tape===t?$("#slot"):sl).querySelector(".c-title");if(tl)tl.click()};btns.append(rb);
+    if(D.tape!==t){const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>{const tl=sl.querySelector(".c-title");if(tl)tl.click()};
+      const tb=document.createElement("button");tb.className="btn-dark";tb.textContent="Turn over";tb.title="Show the other side's label. That side plays when you load it.";tb.onclick=()=>{t.side=(t.side||"A")==="A"?"B":"A";saveMeta(t);renderRack()};btns.append(rb,tb)}
     const del=document.createElement("button");del.className="btn-dark danger";del.textContent="Throw out";
     del.onclick=()=>{btns.textContent="";const q=document.createElement("div");q.className="confirm";q.textContent="Throw this tape out? Its recordings are gone for good.";
       const y=document.createElement("button");y.className="btn-dark danger";y.textContent="Throw out";y.onclick=async()=>{if(D.tape===t)await doEject(true);await deleteTapeData(t.id);tapes=tapes.filter(x=>x!==t);if(!store.ok)store.memTapes=tapes;renderRack();say("Tape thrown out.")};
@@ -577,11 +587,12 @@ function renderRack(){
 /* counter drums */
 const strips=[...document.querySelectorAll("#counter .strip")];
 strips.forEach(s=>{for(let i=0;i<=10;i++){const d=document.createElement("div");d.textContent=i%10;s.append(d)}});
-function drawCounter(c){
-  const v=((c%1000)+1000)%1000,u=v%10,roll=u>9?u-9:0;
-  const tens=Math.floor(v/10)%10+roll,hund=Math.floor(v/100)%10+(Math.floor(v/10)%10===9?roll:0);
-  [hund,tens,u].forEach((p,i)=>{strips[i].style.transform="translateY("+(-p*1.25)+"em)"})}
-
+function drawCounter(pos,moving){
+  // seconds into the side, 000-900. Each drum shows a whole digit and only rolls in the last
+  // quarter-second before it changes, the way a geared counter clicks over.
+  const n=Math.floor(pos+1e-6),fr=pos-n,r=moving&&fr>.75?(fr-.75)/.25:0;
+  const u=n%10+r,t=Math.floor(n/10)%10+(n%10===9?r:0),h=Math.floor(n/100)%10+(n%100===99?r:0);
+  [h,t,u].forEach((p,i)=>{strips[i].style.transform="translateY("+(-p*1.25)+"em)"})}
 /* VU meter */
 const vu=$("#vu");let needle=0;
 function drawVU(dt){
@@ -616,13 +627,12 @@ function frame(now){
   const p=D.tape?curPos():0;
   if(D.tape){const dp=p-D.lastP;D.lastP=p;const f=p/SIDE_SEC;
     const rL=Math.sqrt(HUB*HUB+(1-f)*(RMAX*RMAX-HUB*HUB)),rR=Math.sqrt(HUB*HUB+f*(RMAX*RMAX-HUB*HUB));
-    D.angL-=dp*TAPE_V/rL;D.angR-=dp*TAPE_V/rR;D.counter+=dp*TAPE_V/rR/(2*Math.PI)*GEAR;
+    D.angL-=dp*TAPE_V/rL;D.angR-=dp*TAPE_V/rR;
     if(D.canvas&&!D.loading)drawReels(D.canvas,f,D.angL,D.angR);
   }
-  drawCounter(D.counter);drawVU(dt);
+  drawCounter(D.tape&&!D.loading?p:0,D.mode!=="stop"&&!D.paused);drawVU(dt);
   requestAnimationFrame(frame)}
 setInterval(()=>{if(D.mode==="play"&&!D.paused)schedule()},200);
-setInterval(()=>{try{localStorage.setItem("ferrite-counter",String(Math.round(D.counter*10)/10))}catch(e){}},2000);
 const persist=()=>{if(D.tape){if(D.mode==="play"||D.mode==="rec")D.pos=D.mode==="rec"&&rs?rs.w/SR:curPos();syncTapePos();saveMeta(D.tape);saveDirty()}};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
 window.addEventListener("pagehide",persist);
@@ -652,7 +662,7 @@ const knobs={
 /* ================= wiring ================= */
 $("#k-play").onclick=doPlay;$("#k-rec").onclick=doRec;$("#k-stop").onclick=doStop;$("#k-pause").onclick=togglePause;
 $("#k-ff").onclick=()=>doWind(1);$("#k-rew").onclick=()=>doWind(-1);$("#k-eject").onclick=()=>doEject();
-$("#flip").onclick=flipTape;$("#reset").onclick=()=>{D.counter=0;if(ctx)clunk("soft")};
+$("#flip").onclick=flipTape;
 function setInput(m){inputMode=m;for(const [id,on] of [["#in-mic",m==="mic"],["#in-file",m==="file"]]){$(id).classList.toggle("down",on);$(id).setAttribute("aria-pressed",on?"true":"false")}}
 $("#in-mic").onclick=()=>{ensureCtx();clunk("soft");setInput("mic");say("Line in: microphone.")};
 $("#in-file").onclick=()=>{ensureCtx();clunk("soft");setInput("file");$("#fileinput").click();if(!fileBuffer)say("Choose a sound file to record from.")};
