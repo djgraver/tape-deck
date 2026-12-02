@@ -2,6 +2,17 @@
 
 A vintage cassette deck in the browser. Pick a tape from the rack, load it, and record from your mic onto a continuous 15-minute side, with tape hiss, crackle, wow and flutter, and the clunk of the record head going on and off. Fast forward and rewind run at real deck speed, about 75 seconds per side.
 
-It's a single static page (`index.html`) with no build step. Tapes are kept in your browser's IndexedDB.
+It's a static site with no build step at runtime: `index.html`, `sw.js`, `manifest.webmanifest`, `fonts/` and `icons/`. Tapes are kept in your browser's IndexedDB.
 
-Mic recording needs a secure origin (https or localhost), which GitHub Pages provides.
+## Offline
+
+- `sw.js` precaches every file in a versioned cache (`ferrite-v4`) on install. Navigations always get the cached `index.html`; other files are cache-first with a 3 s network fallback. The app makes no other network requests, and fonts are self-hosted.
+- A new version waits until you tap the "new version" prompt.
+- All paths are relative, so it works from a subfolder such as GitHub Pages' `/tape-deck/`.
+- To ship a change, bump the cache name in `sw.js` (for example `ferrite-v5`) so browsers pick up the new files.
+
+## Screens
+
+Hash routes: `#/` (deck), `#/label/<tape>/<side>`, `#/discard/<tape>`, `#/about`. Each dialog adds one history entry, so the browser's Back button closes it, and every dialog also has an on-screen Back button.
+
+Fonts: Barlow Condensed, IBM Plex Mono and Reenie Beanie, under the SIL Open Font License.

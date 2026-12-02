@@ -1,0 +1,16 @@
+{
+  "name": "Ferrite Tape Deck",
+  "short_name": "Tape Deck",
+  "description": "A vintage cassette deck with a rack of hand-labelled tapes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1815",
+  "theme_color": "#1b1815",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

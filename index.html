@@ -1,8 +1,26 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Ferrite Tape Deck</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferrite Tape Deck</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1815">
+<meta name="description" content="A vintage cassette deck: a rack of hand-labelled tapes, real-speed winding, and recording with hiss, warble and head clunks.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tape Deck">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/reenie-beanie-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500.woff2) format('woff2')}
+@font-face{font-family:'Reenie Beanie';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/reenie-beanie-400.woff2) format('woff2')}
+</style>
 <style>
 /* Layout: one walnut-cheeked aluminium deck as the hero, a wooden tape rack beneath it. Single dark "room at night" look. */
 :root{
@@ -77,7 +95,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .c-side{position:absolute;left:3.5%;top:4%;font-family:var(--f-ui);font-weight:700;font-size:8cqw;color:var(--engrave)}
 .c-meta{position:absolute;right:3.5%;top:6%;font-family:var(--f-ui);font-weight:600;font-size:3.2cqw;letter-spacing:.1em;color:#7a7468;text-transform:uppercase}
 .c-title{position:absolute;left:12%;right:4%;top:6%;height:34%;display:flex;align-items:center;font-family:var(--f-hand);font-size:10.5cqw;line-height:.9;color:var(--ink,#1f3a93);transform:rotate(var(--tilt,-1.5deg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;background:none;border:0;padding:0;text-align:left}
-.c-title.blank{color:#a59e90;font-size:8cqw}
+.cassette.side-b .c-side{left:auto;right:3.5%}
+.cassette.side-b .c-meta{right:auto;left:3.5%}
+.cassette.side-b .c-title{left:4%;right:12%}
 .c-title-input{position:absolute;left:12%;right:4%;top:8%;height:30%;font-family:var(--f-hand);font-size:10.5cqw;color:var(--ink,#1f3a93);background:rgba(255,250,200,.55);border:0;border-bottom:1px dashed #998;padding:0 2%;transform:rotate(var(--tilt,-1.5deg));outline:none}
 .c-window{position:absolute;left:22%;right:22%;top:44%;height:17%;border-radius:8%/30%;background:#0d0a08;box-shadow:inset 0 0 0 2px rgba(0,0,0,.6),0 0 0 1.5px rgba(0,0,0,.25)}
 .c-window canvas{width:100%;height:100%;display:block;border-radius:inherit}
@@ -165,10 +185,62 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .btn-dark.danger{border-color:#b4553f;color:#ffcfbf}
 .btn-new{background:var(--paper);color:#222;border:0;border-radius:4px;padding:9px 16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;box-shadow:0 3px 0 #a79f8c}
 .confirm{font-size:13px;color:#ffd9cc;width:100%}
+/* ---------- overlays: dialogs and the info screen ---------- */
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(10,8,6,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{width:min(560px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,var(--alu),var(--alu-2));color:var(--engrave);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 #f2efe9;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.sheet.wide{width:min(680px,100%)}
+.sheet-head{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.18);box-shadow:0 1px 0 rgba(255,255,255,.55)}
+.sheet-head h3{margin:0;font-size:16px;letter-spacing:.1em;font-weight:700}
+.back{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#e6e3dc,#bdb9b1);border:1px solid #8a867e;border-radius:4px;padding:6px 12px 6px 8px;font-family:var(--f-ui);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--engrave);box-shadow:0 2px 0 #77736b}
+.back svg{width:16px;height:16px}
+.back:active{transform:translateY(2px);box-shadow:none}
+.label-paper{position:relative;background:var(--paper);border-radius:4px;padding:14px 16px 22px 56px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.label-paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--stripe,#c9472f);border-radius:0 0 4px 4px}
+.label-paper .side{position:absolute;left:16px;top:10px;font-family:var(--f-ui);font-weight:700;font-size:34px;color:var(--engrave)}
+.label-paper.side-b{padding:14px 56px 22px 16px}.label-paper.side-b .side{left:auto;right:16px}
+.label-paper input{width:100%;border:0;border-bottom:1px solid var(--paper-line);background:transparent;font-family:var(--f-hand);font-size:46px;line-height:1.1;color:var(--ink,#1f3a93);padding:0 2px;outline:none}
+.sheet-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.sheet-btns button{font-family:var(--f-ui);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;border-radius:4px;padding:9px 16px;border:1px solid #8a867e;background:linear-gradient(180deg,#e6e3dc,#bdb9b1);box-shadow:0 2px 0 #77736b;color:var(--engrave)}
+.sheet-btns button.primary{background:linear-gradient(180deg,#3a3733,#55524c);color:#f0ece4;border-color:#2a2825}
+.sheet-btns button.danger{background:linear-gradient(180deg,#b4412f,#8f2d20);color:#fff3ee;border-color:#6d2016}
+.sheet p{margin:0;font-family:var(--f-ui);font-size:16px;line-height:1.45;color:#2c2a26;max-width:62ch}
+.sheet .note{font-size:14px;color:#4b4842}
+.status-row{display:flex;gap:8px;align-items:center;font-family:var(--f-ui);font-size:14px;font-weight:600;letter-spacing:.04em}
+.status-row b{width:9px;height:9px;border-radius:50%;background:#8a867e}.status-row.ok b{background:#3fbf55;box-shadow:0 0 6px #3fbf55}
+.info-btn{font-size:11px;padding:3px 9px}
+.update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--paper);color:#222;border:0;border-radius:6px;padding:11px 16px;font-family:var(--f-ui);font-weight:700;letter-spacing:.06em;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .foot{color:var(--muted);font-size:13px;max-width:70ch;line-height:1.5}
 </style>
+<style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
 
 <div class="toast" id="msg" role="status" hidden></div>
+<button class="update" id="update" hidden>A new version of the deck is ready. Tap to update.</button>
+<div class="overlay" id="dlg-label" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="dl-title">Write the label</h3></div>
+    <form id="label-form" class="label-paper"><span class="side" id="dl-side">A</span><input id="label-input" maxlength="40" autocomplete="off" aria-label="Label text"></form>
+    <div class="sheet-btns"><button type="button" data-back>Cancel</button><button type="submit" form="label-form" class="primary">Save label</button></div>
+  </div>
+</div>
+<div class="overlay" id="dlg-discard" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dd-title">
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="dd-title">Throw out this tape?</h3></div>
+    <p id="dd-text"></p>
+    <div class="sheet-btns"><button type="button" data-back>Keep it</button><button type="button" class="danger" id="dd-yes">Throw it out</button></div>
+  </div>
+</div>
+<div class="overlay" id="scr-info" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="di-title">
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="di-title">Ferrite TD-15 · Owner's notes</h3></div>
+    <p>Each tape has two 15-minute sides. The counter shows seconds into the side, from 000 to 900, and always matches the tape in the deck.</p>
+    <p>REC writes over whatever is on the tape where the head is, just like a real deck. FF and REW take about 75 seconds for a full side. Flip the tape to use side B.</p>
+    <p>Label tapes from the rack. <b>Turn over</b> shows a tape's other side, and that's the side that plays when you load it.</p>
+    <div class="status-row" id="off-status"><b></b><span>Checking offline readiness…</span></div>
+    <p class="note" id="store-status">Tapes are stored in this browser.</p>
+  </div>
+</div>
 <div class="room">
   <div class="unit">
   <div class="lid"></div>
@@ -180,6 +252,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
         <span class="brand eng">Ferrite</span>
         <span class="model eng">TD-15 Stereo cassette deck</span>
         <span class="spec eng">Type I normal · 4.76 cm/s · 2-head</span>
+        <button class="small-btn info-btn" id="info">Info</button>
         <span class="power eng"><b></b>Power</span>
         <span class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </div>
@@ -533,7 +606,7 @@ function drawReels(c,frac,aL,aR){
 }
 function cassetteEl(t,side,opts){
   const sh=SHELLS[t.shell%SHELLS.length];
-  const el=document.createElement("div");el.className="cassette";
+  const el=document.createElement("div");el.className="cassette"+(side==="B"?" side-b":"");
   el.style.setProperty("--shell",sh.b);el.style.setProperty("--shell-edge",sh.e);el.style.setProperty("--stripe",sh.s);
   el.style.setProperty("--ink",INKS[t.ink%INKS.length]);el.style.setProperty("--tilt",(t.tilt||0)+"deg");
   for(const [l,tp] of [["2.5%","4%"],["94.3%","4%"],["2.5%","88%"],["94.3%","88%"]]){const sc=document.createElement("i");sc.className="screw";sc.style.left=l;sc.style.top=tp;el.append(sc)}
@@ -541,7 +614,7 @@ function cassetteEl(t,side,opts){
   const sd=document.createElement("div");sd.className="c-side";sd.textContent=side;
   const meta=document.createElement("div");meta.className="c-meta";meta.textContent="C-30";
   const title=document.createElement("button");title.type="button";const lt=sideLabel(t,side);title.className="c-title";title.textContent=lt;if(opts&&opts.inDeck){title.disabled=true;title.style.cursor="default"}
-  title.title="Write on the label";if(!(opts&&opts.inDeck))title.addEventListener("click",ev=>{ev.stopPropagation();editLabel(t,side,lab,title)});
+  title.title="Write on the label";if(!(opts&&opts.inDeck))title.addEventListener("click",ev=>{ev.stopPropagation();go("#/label/"+t.id+"/"+side)});
   const stripe=document.createElement("div");stripe.className="stripe";
   lab.append(sd,meta,title,stripe);
   const win=document.createElement("div");win.className="c-window";const cv=document.createElement("canvas");win.append(cv);
@@ -549,13 +622,6 @@ function cassetteEl(t,side,opts){
   el.append(lab,win,mouth);
   el.reelCanvas=cv;
   return el}
-function editLabel(t,side,lab,titleEl){
-  const inp=document.createElement("input");inp.className="c-title-input";inp.value=sideLabel(t,side);inp.maxLength=40;inp.setAttribute("aria-label","Label for side "+side);
-  titleEl.replaceWith(inp);inp.focus();inp.select();let done=false;
-  const commit=save=>{if(done)return;done=true;if(save){t.labels=Object.assign({A:"",B:""},t.labels);t.labels[side]=inp.value.trim();saveMeta(t)}renderRack();if(D.tape===t)renderDeck()};
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter")commit(true);else if(e.key==="Escape")commit(false);e.stopPropagation()});
-  inp.addEventListener("blur",()=>commit(true));inp.addEventListener("click",e=>e.stopPropagation())}
-
 function renderDeck(anim){
   const slot=$("#slot");slot.textContent="";
   if(!D.tape){const e=document.createElement("div");e.className="empty-bay";e.innerHTML="No tape<br>Choose one from the rack";slot.append(e);D.canvas=null;return}
@@ -575,12 +641,10 @@ function renderRack(){
     const btns=document.createElement("div");btns.className="slot-btns";
     if(D.tape!==t){const lb=document.createElement("button");lb.className="btn-dark";lb.textContent="Load";lb.onclick=()=>loadTape(t);btns.append(lb)}
     else{const eb=document.createElement("button");eb.className="btn-dark";eb.textContent="Eject";eb.onclick=()=>doEject();btns.append(eb)}
-    if(D.tape!==t){const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>{const tl=sl.querySelector(".c-title");if(tl)tl.click()};
+    if(D.tape!==t){const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>go("#/label/"+t.id+"/"+(t.side||"A"));
       const tb=document.createElement("button");tb.className="btn-dark";tb.textContent="Turn over";tb.title="Show the other side's label. That side plays when you load it.";tb.onclick=()=>{t.side=(t.side||"A")==="A"?"B":"A";saveMeta(t);renderRack()};btns.append(rb,tb)}
     const del=document.createElement("button");del.className="btn-dark danger";del.textContent="Throw out";
-    del.onclick=()=>{btns.textContent="";const q=document.createElement("div");q.className="confirm";q.textContent="Throw this tape out? Its recordings are gone for good.";
-      const y=document.createElement("button");y.className="btn-dark danger";y.textContent="Throw out";y.onclick=async()=>{if(D.tape===t)await doEject(true);await deleteTapeData(t.id);tapes=tapes.filter(x=>x!==t);if(!store.ok)store.memTapes=tapes;renderRack();say("Tape thrown out.")};
-      const n=document.createElement("button");n.className="btn-dark";n.textContent="Keep it";n.onclick=()=>renderRack();btns.append(q,y,n)};
+    del.onclick=()=>go("#/discard/"+t.id);
     btns.append(del);sl.append(btns);shelf.append(sl)}
   renderRackUsage()}
 
@@ -637,6 +701,56 @@ const persist=()=>{if(D.tape){if(D.mode==="play"||D.mode==="rec")D.pos=D.mode===
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
 window.addEventListener("pagehide",persist);
 
+/* ================= screens, dialogs and the back button =================
+   Hash routes: #/ (deck), #/label/<tape>/<side>, #/discard/<tape>, #/about.
+   Every dialog or screen push one history entry; popstate renders whatever the URL says. */
+const ROUTED=!window.FERRITE_ARTIFACT;let memRoute="#/",tapesReady=false,lastFocus=null;
+const curHash=()=>{if(!ROUTED)return memRoute;const h=location.hash;return h&&h!=="#"?h:"#/"};
+const depth=()=>(ROUTED&&history.state&&history.state.ferrite)||0;
+function go(h){
+  if(curHash()===h){renderRoute();return}
+  lastFocus=document.activeElement;
+  if(ROUTED)history.pushState({ferrite:depth()+1},"",h);else memRoute=h;
+  renderRoute()}
+function goBack(){
+  if(ROUTED&&depth()>0){history.back();return}
+  if(ROUTED)history.replaceState({ferrite:0},"","#/");else memRoute="#/";
+  renderRoute()}
+function replaceHome(){if(ROUTED)history.replaceState({ferrite:0},"","#/");else memRoute="#/";renderRoute()}
+let dlgTape=null,dlgSide="A";
+function renderRoute(){
+  const parts=curHash().replace(/^#\/?/,"").split("/").filter(Boolean).map(decodeURIComponent);
+  const show={label:false,discard:false,info:false};
+  if(parts[0]==="about")show.info=true;
+  else if(parts[0]==="label"||parts[0]==="discard"){
+    const t=tapes.find(x=>x.id===parts[1]);
+    if(!t){if(tapesReady){replaceHome();return}}
+    else if(parts[0]==="label"){show.label=true;dlgTape=t;dlgSide=parts[2]==="B"?"B":"A"}
+    else{show.discard=true;dlgTape=t}}
+  const L=$("#dlg-label"),Dd=$("#dlg-discard"),I=$("#scr-info");
+  if(show.label&&L.hidden){const sh=SHELLS[dlgTape.shell%SHELLS.length];const paper=$("#label-form");paper.style.setProperty("--stripe",sh.s);paper.style.setProperty("--ink",INKS[dlgTape.ink%INKS.length]);
+    paper.classList.toggle("side-b",dlgSide==="B");$("#dl-side").textContent=dlgSide;$("#dl-title").textContent="Label for side "+dlgSide;
+    const inp=$("#label-input");inp.value=sideLabel(dlgTape,dlgSide);L.hidden=false;setTimeout(()=>{inp.focus();inp.select()},30)}
+  else if(!show.label)L.hidden=true;
+  if(show.discard){const lt=sideLabel(dlgTape,"A")||sideLabel(dlgTape,"B");$("#dd-text").textContent=(lt?"“"+lt+"” and everything":"Everything")+" recorded on both sides will be gone for good.";Dd.hidden=false}else Dd.hidden=true;
+  if(show.info&&I.hidden){I.hidden=false;updateInfo()}else if(!show.info)I.hidden=true;
+  const open=show.label||show.discard||show.info;
+  document.body.style.overflow=open?"hidden":"";
+  if(!open&&lastFocus&&document.contains(lastFocus)){try{lastFocus.focus({preventScroll:true})}catch(e){}lastFocus=null}}
+async function updateInfo(){
+  const st=$("#off-status");let ok=false;
+  try{ok=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)&&(await caches.keys()).some(k=>k.startsWith("ferrite-"))}catch(e){}
+  st.classList.toggle("ok",ok);st.querySelector("span").textContent=ok?"Ready to work offline":(ROUTED?"Offline copy not ready yet. It's saved after the first visit.":"Offline use needs the installed version of the deck.");
+  $("#store-status").textContent=store.ok?"Tapes are stored in this browser and don't sync to other devices.":"This browser isn't letting the deck save, so tapes last only until you close the page."}
+window.addEventListener("popstate",renderRoute);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",goBack));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)goBack()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".overlay:not([hidden])")){e.preventDefault();goBack()}});
+$("#label-form").addEventListener("submit",e=>{e.preventDefault();if(dlgTape){dlgTape.labels=Object.assign({A:"",B:""},dlgTape.labels);dlgTape.labels[dlgSide]=$("#label-input").value.trim();saveMeta(dlgTape);renderRack();if(D.tape===dlgTape)renderDeck()}goBack()});
+$("#dd-yes").addEventListener("click",async()=>{const t=dlgTape;if(t){if(D.tape===t)await doEject(true);await deleteTapeData(t.id);tapes=tapes.filter(x=>x!==t);if(!store.ok)store.memTapes=tapes;renderRack()}goBack()});
+$("#info").addEventListener("click",()=>go("#/about"));
+if(ROUTED){const h=curHash();history.replaceState({ferrite:0},"","#/");if(h!=="#/")history.pushState({ferrite:1},"",h)}
+
 /* ================= rotary dials ================= */
 function Knob(el,key,initial,onChange){
   let v=initial;try{const st=localStorage.getItem(key);if(st!==null&&!isNaN(+st))v=clamp(+st,0,1)}catch(e){}
@@ -671,7 +785,7 @@ $("#fileinput").onchange=async e=>{const f=e.target.files[0];if(!f)return;ensure
   try{const ab=await f.arrayBuffer();fileBuffer=await ctx.decodeAudioData(ab);fileName=f.name;say("Line in: “"+f.name+"”. Press REC to record it onto the tape in real time.")}
   catch(err){fileBuffer=null;say("That file couldn't be read as audio. Try an MP3, WAV or M4A.","warn")}};
 $("#newtape").onclick=async()=>{const t=newTape({A:"",B:""});tapes.push(t);if(!store.ok)store.memTapes=tapes;await saveMeta(t);renderRack();
-  const sl=document.querySelector('.slot[data-id="'+t.id+'"] .c-title');if(sl){sl.scrollIntoView({block:"nearest",behavior:"smooth"});sl.click()}};
+  const sl=document.querySelector('.slot[data-id="'+t.id+'"]');if(sl)sl.scrollIntoView({block:"nearest",behavior:"smooth"});go("#/label/"+t.id+"/A")};
 
 function newTape(labels,extra){return Object.assign({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),labels,shell:Math.floor(Math.random()*SHELLS.length),ink:Math.floor(Math.random()*INKS.length),
   tilt:+(Math.random()*4-2.5).toFixed(1),p:0,side:"A",used:{A:[],B:[]},created:Date.now()},extra||{})}
@@ -704,8 +818,27 @@ async function init(){
     const b=newTape({A:"songs for the drive",B:"more songs"},{shell:3,ink:1,tilt:-1,created:Date.now()-1});
     tapes=[demo,a,b];if(!store.ok)store.memTapes=tapes;
     await putChunks(demo.id,"A",[...m.entries()],m);for(const t of tapes)await saveMeta(t)}
-  renderDeck();renderRack();setKeys();requestAnimationFrame(frame)}
+  tapesReady=true;renderDeck();renderRack();setKeys();renderRoute();requestAnimationFrame(frame)}
 init();
 })();
 </script>
-</body></html>
+<script>
+/* offline support: register the service worker, offer "tap to update" when a new version is waiting */
+(()=>{
+  if(!("serviceWorker" in navigator)||location.protocol==="file:")return;
+  let wanted=false;
+  const offer=w=>{const b=document.getElementById("update");b.hidden=false;b.onclick=()=>{wanted=true;b.textContent="Updating…";w.postMessage({type:"SKIP_WAITING"})}};
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(wanted){wanted=false;location.reload()}});
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").then(reg=>{
+      if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+      reg.addEventListener("updatefound",()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener("statechange",()=>{if(nw.state==="installed"&&navigator.serviceWorker.controller)offer(nw)})});
+      const check=()=>{if(navigator.onLine)reg.update().catch(()=>{})};
+      setInterval(check,30*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});
+    }).catch(()=>{});
+  });
+})();
+</script>
+
+</body>
+</html>
