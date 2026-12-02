@@ -6,13 +6,17 @@ It's a static site with no build step at runtime: `index.html`, `sw.js`, `manife
 
 ## Offline
 
-- `sw.js` precaches every file in a versioned cache (`ferrite-v5`) on install. Navigations always get the cached `index.html`; other files are cache-first with a 3 s network fallback. The app makes no other network requests, and fonts are self-hosted.
+- `sw.js` precaches every file in a versioned cache (`ferrite-v6`) on install. Navigations always get the cached `index.html`; other files are cache-first with a 3 s network fallback. The app makes no other network requests, and fonts are self-hosted.
 - A new version waits until you tap the "new version" prompt.
 - All paths are relative, so it works from a subfolder such as GitHub Pages' `/tape-deck/`.
-- To ship a change, bump the cache name in `sw.js` (for example `ferrite-v6`) so browsers pick up the new files.
+- To ship a change, bump the cache name in `sw.js` (for example `ferrite-v7`) so browsers pick up the new files.
 
 ## Screens
 
 Hash routes: `#/` (deck), `#/label/<tape>/<side>`, `#/discard/<tape>`, `#/about`. Each dialog adds one history entry, so the browser's Back button closes it, and every dialog also has an on-screen Back button.
 
 Fonts: Barlow Condensed, IBM Plex Mono and Reenie Beanie, under the SIL Open Font License.
+
+## Finishes
+
+The cog at the bottom of the page opens Options (`#/options`): five finishes (Heirloom 1966, Space Age 1971, Studio 1976, Midnight 1982, Digital 1988) and a switch for the wear and scratches. Choices are kept in localStorage.

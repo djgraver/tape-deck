@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .power{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.1em;font-weight:700}
 .power b{width:9px;height:9px;border-radius:50%;background:var(--lamp-rec);box-shadow:0 0 8px var(--lamp-rec),inset 0 1px 1px rgba(255,255,255,.5)}
 .vents{display:flex;gap:4px}.vents i{width:3px;height:16px;border-radius:2px;background:#2d2b28;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.6)}
-.main{display:grid;grid-template-columns:minmax(0,min(58%,max(300px,calc((100vh - 300px)*1.55)))) minmax(0,1fr);gap:22px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,min(58%,max(300px,calc((100vh - 300px)*1.55)))) minmax(0,1fr);gap:22px;align-items:stretch}
 @media (max-width:760px){.main{grid-template-columns:1fr}.vents{display:none}}
 
 .bay{display:flex;flex-direction:row;gap:8px;align-items:stretch}.bay .door{flex:1;min-width:0}
@@ -109,11 +109,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 @media (prefers-reduced-motion:reduce){.cassette.inserting{animation:none}}
 
 /* ---------- right panel ---------- */
-.panel{display:flex;flex-direction:row;gap:14px;min-width:0;align-items:stretch}
-.panel .meter-box{flex:1;min-width:0;max-width:300px;align-self:start}
+.panel{display:flex;flex-direction:row;gap:14px;min-width:0;align-items:center}
+.meter-area{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;align-self:stretch}
+.panel .meter-box{flex:1;min-width:0;max-width:320px}
 .cap{font-size:10px;letter-spacing:.1em;font-weight:700;text-align:center}
 .meter-box{background:linear-gradient(180deg,#1b1916,#0f0e0c);border-radius:6px;padding:8px;box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 2px #8a867e}
-#vu{width:100%;aspect-ratio:2.3;display:block;border-radius:3px}
+#vu{width:100%;aspect-ratio:1.85;display:block;border-radius:3px}
 .readouts{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
 .counter-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
 .counter{display:flex;gap:2px;background:#0d0c0b;padding:4px 5px;border-radius:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.9),0 0 0 1px #6f6b64}
@@ -209,12 +210,142 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .status-row b{width:9px;height:9px;border-radius:50%;background:#8a867e}.status-row.ok b{background:#3fbf55;box-shadow:0 0 6px #3fbf55}
 .info-btn{font-size:11px;padding:3px 9px}
 .update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--paper);color:#222;border:0;border-radius:6px;padding:11px 16px;font-family:var(--f-ui);font-weight:700;letter-spacing:.06em;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+/* ---------- wear: scratches, scuffs and grime (texture generated at runtime into --wear) ---------- */
+.face{isolation:isolate}
+.face::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--wear,none);background-size:520px 520px;opacity:var(--wear-o,.75)}
+.cheek::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--wear,none);background-size:300px 300px;opacity:.5}
+.cassette::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:var(--wear,none);background-size:260px 260px;opacity:.45}
+.key{position:relative}
+.key::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 55% 40% at 50% 62%,rgba(70,58,40,.16),transparent 70%),var(--wear,none);background-size:auto,180px 180px;opacity:.9}
+html[data-wear="off"] .face::before,html[data-wear="off"] .cheek::before,html[data-wear="off"] .cassette::after,html[data-wear="off"] .key::after{display:none}
+
+/* ---------- Heirloom '66: cream bakelite, walnut, brass ---------- */
+html[data-skin="heirloom"] .lid{background:linear-gradient(180deg,#6b4427,#3b2414);margin:0 10px}
+html[data-skin="heirloom"] .deck{grid-template-columns:34px 1fr 34px}
+html[data-skin="heirloom"] .feet i{background:linear-gradient(180deg,#9a7a3a,#4b3a18);width:40px;height:12px;border-radius:0 0 50% 50%}
+html[data-skin="heirloom"] .face{background:radial-gradient(120% 90% at 30% 20%,#efe5cc,#e0d2b0 60%,#d2c29c);border-top:3px solid #b08a3e;border-bottom:4px solid #8a6a2e;--wear-o:.6}
+html[data-skin="heirloom"] .eng{color:#6e5020;text-shadow:0 1px 0 rgba(255,240,200,.8),0 -1px 0 rgba(60,40,0,.25)}
+html[data-skin="heirloom"] .brand{font-style:italic;letter-spacing:.06em;font-size:22px}
+html[data-skin="heirloom"] .brand-row{border-bottom-color:#b08a3e}
+html[data-skin="heirloom"] .door{box-shadow:0 0 0 3px #b08a3e,0 0 0 5px #6e5020,inset 0 6px 18px rgba(0,0,0,.8);border-radius:14px}
+html[data-skin="heirloom"] .meter-box{background:linear-gradient(180deg,#5a3a20,#2e1d10);box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 3px #b08a3e;border-radius:12px}
+html[data-skin="heirloom"] #vu{border-radius:9px}
+html[data-skin="heirloom"] .well{background:#3b2414}
+html[data-skin="heirloom"] .key{background:linear-gradient(180deg,#fbf6ea,#eee4cc 70%,#d9cba8);box-shadow:0 5px 0 #8a7448,0 6px 6px rgba(0,0,0,.45);color:#5a3f16;border-radius:2px 2px 6px 6px}
+html[data-skin="heirloom"] .key:active,html[data-skin="heirloom"] .key.down{background:linear-gradient(180deg,#e9e0c8,#d8ccaa);box-shadow:0 1px 0 #8a7448}
+html[data-skin="heirloom"] .flip,html[data-skin="heirloom"] .small-btn{background:linear-gradient(90deg,#fbf6ea,#e2d6b8);color:#5a3f16}
+html[data-skin="heirloom"] .counter{background:#2e1d10;box-shadow:inset 0 2px 5px #000,0 0 0 2px #b08a3e}
+html[data-skin="heirloom"] .drum{background:linear-gradient(180deg,#1a1008,#4a3018 30%,#4a3018 70%,#1a1008);color:#f6ead0}
+html[data-skin="heirloom"] .knob .cap{background:radial-gradient(circle at 35% 30%,#8a5a34,#4a2a14 60%,#2a1608);box-shadow:0 4px 6px rgba(0,0,0,.5),0 0 0 3px #b08a3e}
+html[data-skin="heirloom"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#d8b868,#9a7a3a 70%)}
+html[data-skin="heirloom"] .knob .ticks i{background:#6e5020}
+html[data-skin="heirloom"] .vents i{background:#6e5020;width:10px;height:10px;border-radius:50%}
+html[data-skin="heirloom"] .face>.screw-f{background:radial-gradient(circle at 40% 35%,#f4dc98,#9a7a3a 60%,#5a4418)}
+
+/* ---------- Space Age '71: white moulded plastic, orange, smoke ---------- */
+html[data-skin="spaceage"] .lid{background:linear-gradient(180deg,#fbfaf6,#d9d6cf);border-radius:18px 18px 0 0}
+html[data-skin="spaceage"] .deck{border-radius:22px;overflow:hidden}
+html[data-skin="spaceage"] .cheek{background:linear-gradient(90deg,#e2581c,#f07a2a 50%,#c84814)}
+html[data-skin="spaceage"] .cheek::after{background:none}
+html[data-skin="spaceage"] .feet i{background:#d8d4cc;border-radius:0 0 50% 50%}
+html[data-skin="spaceage"] .face{background:linear-gradient(180deg,#fdfcf8,#ebe8e0);border-top:0;border-bottom:3px solid #cfcbc2;--wear-o:.55}
+html[data-skin="spaceage"] .eng{color:#4a4844;text-shadow:none;text-transform:lowercase;letter-spacing:.04em}
+html[data-skin="spaceage"] .brand{font-size:24px;color:#e2581c;letter-spacing:0}
+html[data-skin="spaceage"] .door{border-radius:28px;box-shadow:0 0 0 3px #cfcbc2,inset 0 6px 18px rgba(0,0,0,.8);background:linear-gradient(180deg,#2a2520,#120f0c)}
+html[data-skin="spaceage"] .meter-box{border-radius:50% 50% 16px 16px/40% 40% 16px 16px;background:#e2581c;box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+html[data-skin="spaceage"] #vu{border-radius:50% 50% 10px 10px/40% 40% 10px 10px}
+html[data-skin="spaceage"] .well{background:#d9d6cf;box-shadow:inset 0 2px 5px rgba(0,0,0,.25);border-radius:14px}
+html[data-skin="spaceage"] .key{background:linear-gradient(180deg,#ffffff,#eceae4);box-shadow:0 4px 0 #bdb8ae,0 5px 6px rgba(0,0,0,.2);border-radius:12px;color:#4a4844}
+html[data-skin="spaceage"] .key:active,html[data-skin="spaceage"] .key.down{background:linear-gradient(180deg,#ffe3cf,#ffd0b0);box-shadow:0 1px 0 #bdb8ae;color:#c84814}
+html[data-skin="spaceage"] .key.rec svg{color:#e2581c}
+html[data-skin="spaceage"] .flip,html[data-skin="spaceage"] .small-btn{background:#fff;border-radius:12px;color:#4a4844;box-shadow:2px 2px 0 #bdb8ae}
+html[data-skin="spaceage"] .counter{border-radius:10px;background:#2a2520}
+html[data-skin="spaceage"] .drum{background:#f7f5ef;color:#2a2520;border-radius:6px}
+html[data-skin="spaceage"] .knob .cap{background:radial-gradient(circle at 35% 30%,#ffa060,#e2581c 60%,#a83a0a);box-shadow:0 4px 6px rgba(0,0,0,.3)}
+html[data-skin="spaceage"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#fff,#e8e4dc 70%)}
+html[data-skin="spaceage"] .knob .ticks i{background:#9a958c}
+html[data-skin="spaceage"] .knob .ptr::after{background:#e2581c}
+html[data-skin="spaceage"] .vents i{background:#e2581c;box-shadow:none;width:14px;height:14px;border-radius:50%;opacity:.85}
+html[data-skin="spaceage"] .vents i:nth-child(n+5){display:none}
+html[data-skin="spaceage"] .face>.screw-f{display:none}
+html[data-skin="spaceage"] .brand-row{border-bottom-color:#e2581c;box-shadow:none}
+
+/* ---------- Midnight '82: black brushed metal, silkscreen, amber backlight ---------- */
+html[data-skin="midnight"] .lid{background:linear-gradient(180deg,#2a2a2c,#0c0c0d);margin:0 6px}
+html[data-skin="midnight"] .deck{grid-template-columns:10px 1fr 10px}
+html[data-skin="midnight"] .cheek{background:linear-gradient(90deg,#0c0c0d,#2a2a2c 50%,#0c0c0d)}
+html[data-skin="midnight"] .cheek::after{background:none}
+html[data-skin="midnight"] .face{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#232325,#141415);color:#d8d8d8;border-top:1px solid #4a4a4e;border-bottom:3px solid #000;--wear-o:.9}
+html[data-skin="midnight"] .eng{color:#d4d4d6;text-shadow:none}
+html[data-skin="midnight"] .brand-row{border-bottom-color:#3a3a3e;box-shadow:none}
+html[data-skin="midnight"] .brand{letter-spacing:.3em}
+html[data-skin="midnight"] .door{box-shadow:0 0 0 1px #4a4a4e,0 0 0 3px #000,inset 0 6px 18px rgba(0,0,0,.9);border-radius:3px}
+html[data-skin="midnight"] .meter-box{background:#050505;box-shadow:inset 0 2px 8px #000,0 0 0 1px #4a4a4e;border-radius:3px}
+html[data-skin="midnight"] .well{background:#0a0a0b;box-shadow:inset 0 2px 6px #000,0 0 0 1px #3a3a3e}
+html[data-skin="midnight"] .key{background:linear-gradient(180deg,#3a3a3d,#1e1e20 80%);box-shadow:0 4px 0 #000,0 5px 6px rgba(0,0,0,.6);color:#e6e6e6;border-radius:2px}
+html[data-skin="midnight"] .key:active,html[data-skin="midnight"] .key.down{background:linear-gradient(180deg,#2a2a2c,#161617);box-shadow:0 1px 0 #000;color:#ffb340}
+html[data-skin="midnight"] .key.rec svg{color:#ff5a3a}
+html[data-skin="midnight"] .key::after{opacity:.6}
+html[data-skin="midnight"] .flip,html[data-skin="midnight"] .small-btn{background:linear-gradient(90deg,#3a3a3d,#1e1e20);color:#e6e6e6;border-color:#000;box-shadow:2px 0 0 #000}
+html[data-skin="midnight"] .counter{background:#000;box-shadow:inset 0 2px 5px #000,0 0 0 1px #4a4a4e}
+html[data-skin="midnight"] .knob .cap{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 3deg,rgba(0,0,0,.3) 3deg 6deg),radial-gradient(circle at 35% 30%,#4a4a4e,#1a1a1c 70%);box-shadow:0 4px 6px rgba(0,0,0,.7),0 0 0 2px #000}
+html[data-skin="midnight"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#d8d8da,#8a8a8e 70%);inset:9px}
+html[data-skin="midnight"] .knob .ticks i{background:#bdbdc0}
+html[data-skin="midnight"] .knob .ptr::after{background:#ffb340}
+html[data-skin="midnight"] .vents i{background:#000;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.08)}
+html[data-skin="midnight"] .lamp b{opacity:.7}
+html[data-skin="midnight"] .face>.screw-f{background:radial-gradient(circle at 40% 35%,#777,#222 60%,#000)}
+
+/* ---------- Digital '88: graphite plastic, fluorescent display ---------- */
+html[data-skin="digital"] .lid{background:linear-gradient(180deg,#45484c,#2a2c2f);margin:0 2px;border-radius:3px 3px 0 0}
+html[data-skin="digital"] .deck{grid-template-columns:6px 1fr 6px}
+html[data-skin="digital"] .cheek{background:#2a2c2f}
+html[data-skin="digital"] .cheek::after{background:none}
+html[data-skin="digital"] .feet i{background:#111;height:6px;width:90px}
+html[data-skin="digital"] .face{background:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.5px) 0 0/4px 4px,linear-gradient(180deg,#3a3d41,#2c2f32);color:#c9ccd0;border-top:1px solid #5a5e63;border-bottom:3px solid #1a1b1d;--wear-o:.7}
+html[data-skin="digital"] .eng{color:#b9bdc2;text-shadow:none;letter-spacing:.14em}
+html[data-skin="digital"] .brand{font-style:italic;letter-spacing:.1em}
+html[data-skin="digital"] .brand-row{border-bottom-color:#4a4e53;box-shadow:none}
+html[data-skin="digital"] .door{box-shadow:0 0 0 2px #1a1b1d,inset 0 6px 18px rgba(0,0,0,.9);border-radius:2px;background:linear-gradient(180deg,#141618,#0a0b0c)}
+html[data-skin="digital"] .meter-box{background:#0b0f0f;box-shadow:inset 0 2px 8px #000,0 0 0 2px #1a1b1d;border-radius:2px}
+html[data-skin="digital"] .well{background:#232528;box-shadow:inset 0 1px 3px #000}
+html[data-skin="digital"] .key{background:linear-gradient(180deg,#5b5f64,#45494e);box-shadow:0 3px 0 #1a1b1d,0 4px 4px rgba(0,0,0,.5);color:#e6e8ea;border-radius:8px;height:56px}
+html[data-skin="digital"] .linein .key{height:28px}
+html[data-skin="digital"] .key:active,html[data-skin="digital"] .key.down{background:linear-gradient(180deg,#4a4e53,#3a3d41);box-shadow:0 1px 0 #1a1b1d;color:#7ff6e0}
+html[data-skin="digital"] .key.rec svg{color:#ff4a5a}
+html[data-skin="digital"] .flip,html[data-skin="digital"] .small-btn{background:linear-gradient(90deg,#5b5f64,#45494e);color:#e6e8ea;border-color:#1a1b1d;box-shadow:2px 0 0 #1a1b1d;border-radius:6px}
+html[data-skin="digital"] .counter{background:#0b0f0f;box-shadow:inset 0 2px 5px #000,0 0 0 2px #1a1b1d;gap:0}
+html[data-skin="digital"] .drum{background:none;color:#7ff6e0;text-shadow:0 0 6px rgba(127,246,224,.7);font-family:var(--f-mono)}
+html[data-skin="digital"] .knob .cap{background:radial-gradient(circle at 35% 30%,#6a6e73,#3a3d41 70%);box-shadow:0 3px 5px rgba(0,0,0,.6),0 0 0 2px #1a1b1d}
+html[data-skin="digital"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#55595e,#3a3d41 70%)}
+html[data-skin="digital"] .knob .ticks i{background:#9aa0a6}
+html[data-skin="digital"] .knob .ptr::after{background:#7ff6e0;box-shadow:0 0 4px #7ff6e0}
+html[data-skin="digital"] .vents i{background:#1a1b1d;box-shadow:none;width:2px}
+html[data-skin="digital"] .lamp.on.play b{background:#7ff6e0;box-shadow:0 0 10px #7ff6e0}
+html[data-skin="digital"] .lamp b{border-radius:2px;width:14px;height:6px}
+html[data-skin="digital"] .face>.screw-f{display:none}
+
+/* ---------- options ---------- */
+.options-row{display:flex;justify-content:center;padding-top:8px}
+.cog{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:8px 16px 8px 10px;color:var(--text);font-family:var(--f-ui);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.cog svg{width:22px;height:22px;transition:transform .4s}
+.cog:hover svg{transform:rotate(60deg)}
+.skin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.skin-card{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:6px;border:2px solid transparent;background:rgba(0,0,0,.06);text-align:left;color:var(--engrave)}
+.skin-card[aria-pressed="true"]{border-color:#c4271b;background:rgba(196,39,27,.08)}
+.skin-card b{font-family:var(--f-ui);font-size:15px;letter-spacing:.04em}
+.skin-card small{font-family:var(--f-ui);font-size:12px;color:#5a5650}
+.mini{height:64px;border-radius:4px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.mini i{position:absolute}
+.opt-row{display:flex;align-items:center;gap:10px;font-family:var(--f-ui);font-size:15px}
+.opt-row input{width:18px;height:18px;accent-color:#3a3733}
 .foot{color:var(--muted);font-size:13px;max-width:70ch;line-height:1.5}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
+<script>try{document.documentElement.dataset.skin=localStorage.getItem("ferrite-skin")||"studio";document.documentElement.dataset.wear=localStorage.getItem("ferrite-wear")||"on"}catch(e){document.documentElement.dataset.skin="studio"}</script>
 <div class="toast" id="msg" role="status" hidden></div>
 <button class="update" id="update" hidden>A new version of the deck is ready. Tap to update.</button>
 <div class="overlay" id="dlg-label" hidden>
@@ -229,6 +360,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
     <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="dd-title">Throw out this tape?</h3></div>
     <p id="dd-text"></p>
     <div class="sheet-btns"><button type="button" data-back>Keep it</button><button type="button" class="danger" id="dd-yes">Throw it out</button></div>
+  </div>
+</div>
+<div class="overlay" id="scr-options" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="do-title">
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="do-title">Options</h3></div>
+    <div class="skin-grid" id="skin-grid" role="group" aria-label="Deck finish"></div>
+    <label class="opt-row"><input type="checkbox" id="opt-wear" checked> Show wear and scratches</label>
   </div>
 </div>
 <div class="overlay" id="scr-info" hidden>
@@ -262,7 +400,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
           <button class="flip" id="flip" disabled aria-label="Flip tape to the other side"><span>Flip</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10H4l5 6 5-6h-3V4zM17 20V10h3l-5-6-5 6h3v10z" fill="currentColor"/></svg></button>
         </div>
         <div class="panel">
-          <div class="meter-box"><canvas id="vu" aria-label="Level meter"></canvas></div>
+          <div class="meter-area"><div class="meter-box"><canvas id="vu" aria-label="Level meter"></canvas></div></div>
           <div class="readouts">
             <div class="counter-wrap"><span class="cap eng">Counter</span>
               <div class="counter" aria-label="Tape counter" id="counter">
@@ -316,6 +454,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
       <button class="btn-new new" id="newtape">New blank tape</button>
     </div>
     <div class="shelf" id="shelf"></div>
+    <div class="options-row"><button class="cog" id="cog" aria-label="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.8 7.8 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.8 7.8 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.8 7.8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.8 7.8 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Options</button></div>
     <p class="foot" id="foot">Tapes are kept in this browser, so your recordings are still here after a reload. They don't sync to other devices.</p>
   </section>
 </div>
@@ -654,11 +793,12 @@ strips.forEach(s=>{for(let i=0;i<=10;i++){const d=document.createElement("div");
 function drawCounter(pos,moving){
   // seconds into the side, 000-900. Each drum shows a whole digit and only rolls in the last
   // quarter-second before it changes, the way a geared counter clicks over.
-  const n=Math.floor(pos+1e-6),fr=pos-n,r=moving&&fr>.75?(fr-.75)/.25:0;
+  const n=Math.floor(pos+1e-6),fr=pos-n,r=moving&&fr>.75&&document.documentElement.dataset.skin!=="digital"?(fr-.75)/.25:0;
   const u=n%10+r,t=Math.floor(n/10)%10+(n%10===9?r:0),h=Math.floor(n/100)%10+(n%100===99?r:0);
   [h,t,u].forEach((p,i)=>{strips[i].style.transform="translateY("+(-p*1.25)+"em)"})}
 /* VU meter */
 const vu=$("#vu");let needle=0;
+let peak=0,peakT=0;
 function drawVU(dt){
   const {w,h}=fitCanvas(vu),g=vu.getContext("2d");
   let an=null;if(ctx){if(D.mode==="rec")an=vuRec;else if(D.mode==="play"&&!D.paused)an=vuPlay}
@@ -666,18 +806,35 @@ function drawVU(dt){
   if(an){const buf=drawVU.buf||(drawVU.buf=new Float32Array(an.fftSize));an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];
     const db=20*Math.log10(Math.sqrt(s/buf.length)+1e-9)+16;target=clamp((Math.pow(10,db/20)-.1)/(Math.pow(10,3/20)-.1),0,1.08)}
   needle+=(target-needle)*Math.min(1,dt*8);
-  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#f6ecd0");gr.addColorStop(1,"#e6d6a8");g.fillStyle=gr;g.fillRect(0,0,w,h);
-  const cx=w/2,cy=h*1.25,R=h*1.02,a0=-Math.PI/2-.78,a1=-Math.PI/2+.78;
-  const ang=f=>a0+(a1-a0)*f,fdb=d=>(Math.pow(10,d/20)-.1)/(Math.pow(10,3/20)-.1);
-  g.lineWidth=Math.max(1,h*.012);g.strokeStyle="#2b2620";g.beginPath();g.arc(cx,cy,R,ang(0),ang(fdb(0)));g.stroke();
-  g.strokeStyle="#c43221";g.lineWidth=Math.max(2,h*.04);g.beginPath();g.arc(cx,cy,R+h*.02,ang(fdb(0)),ang(1));g.stroke();
-  g.font="600 "+Math.round(h*.1)+"px "+getComputedStyle(document.body).getPropertyValue("--f-ui");g.textAlign="center";g.textBaseline="middle";
-  for(const d of [-20,-10,-7,-5,-3,-1,0,1,2,3]){const a=ang(fdb(d));g.strokeStyle=d>=0?"#c43221":"#2b2620";g.lineWidth=Math.max(1,h*.012);
+  const P=skinOf(document.documentElement.dataset.skin).vu,font=getComputedStyle(document.body).getPropertyValue("--f-ui");
+  const fdb=d=>(Math.pow(10,d/20)-.1)/(Math.pow(10,3/20)-.1);
+  if(P.digital){ // fluorescent bar display
+    g.fillStyle="#061010";g.fillRect(0,0,w,h);
+    if(needle>peak){peak=needle;peakT=1.2}else{peakT-=dt;if(peakT<0)peak=Math.max(needle,peak-dt*.6)}
+    const segs=24,x0=w*.08,x1=w*.92,sw=(x1-x0)/segs,top=h*.36,bh=h*.22;
+    g.font="600 "+Math.round(h*.1)+"px "+font;g.textAlign="center";g.textBaseline="middle";
+    for(let k=0;k<segs;k++){const f=(k+.5)/segs,on=f<=needle,pk=Math.abs(f-peak)<.5/segs;const hot=f>fdb(0);
+      const col=hot?"255,74,90":"127,246,224";g.fillStyle=(on||pk)?"rgba("+col+",1)":"rgba("+col+",.09)";
+      if(on||pk){g.shadowColor="rgba("+col+",.8)";g.shadowBlur=h*.05}else g.shadowBlur=0;
+      g.fillRect(x0+k*sw+sw*.12,top,sw*.76,bh)}
+    g.shadowBlur=0;g.fillStyle="rgba(127,246,224,.55)";
+    for(const d of [-20,-10,-5,-3,0,3]){g.fillText((d>0?"+":"")+d,x0+fdb(d)*(x1-x0),h*.72)}
+    g.fillStyle="rgba(127,246,224,.8)";g.textAlign="left";g.fillText(D.mode==="rec"?"REC LEVEL":"LEVEL",x0,h*.18);
+    g.textAlign="right";g.fillStyle=D.mode==="rec"?"rgba(255,74,90,.95)":"rgba(127,246,224,.35)";g.fillText(D.mode==="rec"?"● REC":"dB",x1,h*.18);
+    return}
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,P.f1);gr.addColorStop(1,P.f2);g.fillStyle=gr;g.fillRect(0,0,w,h);
+  if(P.glow){const rg=g.createRadialGradient(w/2,h*.75,0,w/2,h*.75,w*.6);rg.addColorStop(0,"rgba(255,170,60,.35)");rg.addColorStop(1,"rgba(255,170,60,0)");g.fillStyle=rg;g.fillRect(0,0,w,h)}
+  const cx=w/2,cy=h*1.22,R=h*.98,a0=-Math.PI/2-.78,a1=-Math.PI/2+.78;
+  const ang=f=>a0+(a1-a0)*f;
+  g.lineWidth=Math.max(1,h*.012);g.strokeStyle=P.ink;g.beginPath();g.arc(cx,cy,R,ang(0),ang(fdb(0)));g.stroke();
+  g.strokeStyle=P.red;g.lineWidth=Math.max(2,h*.04);g.beginPath();g.arc(cx,cy,R+h*.02,ang(fdb(0)),ang(1));g.stroke();
+  g.font="600 "+Math.round(h*.09)+"px "+font;g.textAlign="center";g.textBaseline="middle";
+  for(const d of [-20,-10,-7,-5,-3,-1,0,1,2,3]){const a=ang(fdb(d));g.strokeStyle=d>=0?P.red:P.ink;g.lineWidth=Math.max(1,h*.012);
     g.beginPath();g.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.lineTo(cx+Math.cos(a)*(R-h*.07),cy+Math.sin(a)*(R-h*.07));g.stroke();
-    g.fillStyle=d>=0?"#c43221":"#2b2620";g.fillText(d>0?"+"+d:String(d),cx+Math.cos(a)*(R+h*.11),cy+Math.sin(a)*(R+h*.11))}
-  g.fillStyle="#2b2620";g.font="700 "+Math.round(h*.13)+"px "+getComputedStyle(document.body).getPropertyValue("--f-ui");g.fillText("VU",cx,h*.62);
-  g.font="600 "+Math.round(h*.075)+"px sans-serif";g.fillStyle="#6b5f4a";g.fillText(D.mode==="rec"?"INPUT":"TAPE",cx,h*.78);
-  const a=ang(needle);g.strokeStyle="#151210";g.lineWidth=Math.max(1.2,h*.014);g.beginPath();g.moveTo(cx+Math.cos(a)*h*.3,cy+Math.sin(a)*h*.3);g.lineTo(cx+Math.cos(a)*(R+h*.04),cy+Math.sin(a)*(R+h*.04));g.stroke();
+    g.fillStyle=d>=0?P.red:P.ink;g.fillText(d>0?"+"+d:String(d),cx+Math.cos(a)*(R+h*.1),cy+Math.sin(a)*(R+h*.1))}
+  g.fillStyle=P.ink;g.font="700 "+Math.round(h*.12)+"px "+font;g.fillText("VU",cx,h*.6);
+  g.font="600 "+Math.round(h*.07)+"px "+font;g.fillStyle=P.sub;g.fillText(D.mode==="rec"?"INPUT":"TAPE",cx,h*.74);
+  const a=ang(needle);g.strokeStyle=P.needle;g.lineWidth=Math.max(1.2,h*.014);g.beginPath();g.moveTo(cx+Math.cos(a)*h*.3,cy+Math.sin(a)*h*.3);g.lineTo(cx+Math.cos(a)*(R+h*.04),cy+Math.sin(a)*(R+h*.04));g.stroke();
   g.fillStyle="rgba(0,0,0,.12)";g.fillRect(0,h*.9,w,h*.1);
 }
 /* main loop */
@@ -720,8 +877,9 @@ function replaceHome(){if(ROUTED)history.replaceState({ferrite:0},"","#/");else 
 let dlgTape=null,dlgSide="A";
 function renderRoute(){
   const parts=curHash().replace(/^#\/?/,"").split("/").filter(Boolean).map(decodeURIComponent);
-  const show={label:false,discard:false,info:false};
+  const show={label:false,discard:false,info:false,options:false};
   if(parts[0]==="about")show.info=true;
+  else if(parts[0]==="options")show.options=true;
   else if(parts[0]==="label"||parts[0]==="discard"){
     const t=tapes.find(x=>x.id===parts[1]);
     if(!t){if(tapesReady){replaceHome();return}}
@@ -734,7 +892,8 @@ function renderRoute(){
   else if(!show.label)L.hidden=true;
   if(show.discard){const lt=sideLabel(dlgTape,"A")||sideLabel(dlgTape,"B");$("#dd-text").textContent=(lt?"“"+lt+"” and everything":"Everything")+" recorded on both sides will be gone for good.";Dd.hidden=false}else Dd.hidden=true;
   if(show.info&&I.hidden){I.hidden=false;updateInfo()}else if(!show.info)I.hidden=true;
-  const open=show.label||show.discard||show.info;
+  const O=$("#scr-options");if(show.options&&O.hidden){O.hidden=false;renderSkinGrid()}else if(!show.options)O.hidden=true;
+  const open=show.label||show.discard||show.info||show.options;
   document.body.style.overflow=open?"hidden":"";
   if(!open&&lastFocus&&document.contains(lastFocus)){try{lastFocus.focus({preventScroll:true})}catch(e){}lastFocus=null}}
 async function updateInfo(){
@@ -749,7 +908,50 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelec
 $("#label-form").addEventListener("submit",e=>{e.preventDefault();if(dlgTape){dlgTape.labels=Object.assign({A:"",B:""},dlgTape.labels);dlgTape.labels[dlgSide]=$("#label-input").value.trim();saveMeta(dlgTape);renderRack();if(D.tape===dlgTape)renderDeck()}goBack()});
 $("#dd-yes").addEventListener("click",async()=>{const t=dlgTape;if(t){if(D.tape===t)await doEject(true);await deleteTapeData(t.id);tapes=tapes.filter(x=>x!==t);if(!store.ok)store.memTapes=tapes;renderRack()}goBack()});
 $("#info").addEventListener("click",()=>go("#/about"));
+$("#cog").addEventListener("click",()=>go("#/options"));
 if(ROUTED){const h=curHash();history.replaceState({ferrite:0},"","#/");if(h!=="#/")history.pushState({ferrite:1},"",h)}
+
+/* ================= skins and wear ================= */
+const SKIN_LIST=[
+  {id:"heirloom",name:"Heirloom",year:"1966",model:"TD-15 Cassette recorder",spec:"Valve preamp · Mono · 1⅞ ips",
+   vu:{f1:"#ffd98a",f2:"#f0b858",ink:"#3a2408",red:"#b0281a",needle:"#1a0f04",sub:"#6e4a18"},mini:["#e6dabb","#6b4427","#f6efdc","#f0c060"]},
+  {id:"spaceage",name:"Space Age",year:"1971",model:"td-15 stereo cassette",spec:"type i · 4.76 cm/s",
+   vu:{f1:"#ffffff",f2:"#f3efe6",ink:"#3a3836",red:"#e2581c",needle:"#e2581c",sub:"#8a857c"},mini:["#f8f6f0","#e2581c","#ffffff","#2a2520"]},
+  {id:"studio",name:"Studio",year:"1976",model:"TD-15 Stereo cassette deck",spec:"Type I normal · 4.76 cm/s · 2-head",
+   vu:{f1:"#f6ecd0",f2:"#e6d6a8",ink:"#2b2620",red:"#c43221",needle:"#151210",sub:"#6b5f4a"},mini:["#c9c6bf","#6b4427","#eeebe5","#f0e4c0"]},
+  {id:"midnight",name:"Midnight",year:"1982",model:"TD-15 Stereo cassette deck",spec:"Type I/II/IV · Auto-reverse ready",
+   vu:{f1:"#2a1a08",f2:"#140c04",ink:"#ffc46a",red:"#ff6a3a",needle:"#ffe2b0",sub:"#c08a40",glow:true},mini:["#1c1c1e","#0c0c0d","#2e2e31","#ffb340"]},
+  {id:"digital",name:"Digital",year:"1988",model:"TD-15 Digital control deck",spec:"FL display · Logic control",
+   vu:{digital:true},mini:["#34373b","#2a2c2f","#53575c","#7ff6e0"]}];
+const skinOf=id=>SKIN_LIST.find(k=>k.id===id)||SKIN_LIST[2];
+function applySkin(id){const k=skinOf(id);document.documentElement.dataset.skin=k.id;try{localStorage.setItem("ferrite-skin",k.id)}catch(e){}
+  $(".model").textContent=k.model;$(".spec").textContent=k.spec;renderSkinGrid()}
+function renderSkinGrid(){const gEl=$("#skin-grid");if(!gEl)return;gEl.textContent="";const cur=document.documentElement.dataset.skin;
+  for(const k of SKIN_LIST){const b=document.createElement("button");b.type="button";b.className="skin-card";b.setAttribute("aria-pressed",String(k.id===cur));
+    const m=document.createElement("div");m.className="mini";m.style.background=k.mini[0];
+    const cheekL=document.createElement("i");Object.assign(cheekL.style,{left:0,top:0,bottom:0,width:"8%",background:k.mini[1]});
+    const cheekR=cheekL.cloneNode();cheekR.style.left="auto";cheekR.style.right=0;
+    const win=document.createElement("i");Object.assign(win.style,{left:"14%",top:"14%",width:"38%",height:"46%",background:"#111",borderRadius:"3px"});
+    const met=document.createElement("i");Object.assign(met.style,{left:"58%",top:"14%",width:"28%",height:"30%",background:k.mini[3],borderRadius:"2px",boxShadow:"0 0 0 2px rgba(0,0,0,.35)"});
+    m.append(cheekL,cheekR,win,met);
+    for(let j=0;j<6;j++){const key=document.createElement("i");Object.assign(key.style,{left:(14+j*12.4)+"%",top:"70%",width:"10.5%",height:"18%",background:k.mini[2],borderRadius:"2px",boxShadow:"0 2px 0 rgba(0,0,0,.35)"});m.append(key)}
+    const n=document.createElement("b");n.textContent=k.name;const y=document.createElement("small");y.textContent="Finish from "+k.year;
+    b.append(m,n,y);b.onclick=()=>{applySkin(k.id);if(ctx)clunk("soft")};gEl.append(b)}}
+$("#opt-wear").checked=document.documentElement.dataset.wear!=="off";
+$("#opt-wear").addEventListener("change",e=>{const v=e.target.checked?"on":"off";document.documentElement.dataset.wear=v;try{localStorage.setItem("ferrite-wear",v)}catch(err){}});
+/* wear texture: seeded so every visit shows the same marks */
+(function makeWear(){try{
+  let seed=7331;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const N=520,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d");g.lineCap="round";
+  for(let i=0;i<70;i++){const x=rnd()*N,y=rnd()*N,len=6+Math.pow(rnd(),2)*90,a=(rnd()-.5)*.7+(rnd()<.15?Math.PI/2:0);
+    g.strokeStyle=rnd()<.6?"rgba(255,255,255,"+(.10+rnd()*.18)+")":"rgba(0,0,0,"+(.08+rnd()*.14)+")";g.lineWidth=.4+rnd()*.8;
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(a)*len*.5+(rnd()-.5)*6,y+Math.sin(a)*len*.5+(rnd()-.5)*6,x+Math.cos(a)*len,y+Math.sin(a)*len);g.stroke()}
+  for(let i=0;i<14;i++){const x=rnd()*N,y=rnd()*N,r=.8+rnd()*2.2;g.fillStyle="rgba(0,0,0,"+(.12+rnd()*.15)+")";g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    g.fillStyle="rgba(255,255,255,.18)";g.beginPath();g.arc(x-.6,y-.6,r*.5,0,Math.PI*2);g.fill()}
+  for(let i=0;i<900;i++){g.fillStyle="rgba(40,30,20,"+(rnd()*.08)+")";g.fillRect(rnd()*N,rnd()*N,1,1)}
+  for(let i=0;i<5;i++){const x=rnd()*N,y=rnd()*N,r=20+rnd()*50;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(60,45,25,.06)");gr.addColorStop(1,"rgba(60,45,25,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+  document.documentElement.style.setProperty("--wear","url("+c.toDataURL("image/png")+")")}catch(e){}})();
+applySkin(document.documentElement.dataset.skin);
 
 /* ================= rotary dials ================= */
 function Knob(el,key,initial,onChange){
