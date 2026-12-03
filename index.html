@@ -173,6 +173,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .rack-head h2{margin:0;font-family:var(--f-hand);font-weight:400;font-size:44px;line-height:1;color:var(--text);transform:rotate(-1.5deg)}
 .rack-head p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
 .rack-head .new{margin-left:auto}
+.rack-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rack-btns .btn-dark{padding:9px 14px;font-size:13px}
+.slot.fresh{animation:fresh 1.6s ease-out}@keyframes fresh{0%{box-shadow:0 0 0 3px #ffb340,inset 0 2px 6px rgba(0,0,0,.45)}100%{box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}}
 .shelf{background:linear-gradient(180deg,var(--walnut),var(--walnut-dk));border-radius:6px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.45)}
 .slot{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:5px;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);min-width:0}
 .slot .cassette{cursor:pointer;transition:transform .15s}
@@ -368,6 +371,9 @@ html[data-skin="digital"] .face>.screw-f{display:none}
     <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="do-title">Options</h3></div>
     <div class="skin-grid" id="skin-grid" role="group" aria-label="Deck finish"></div>
     <label class="opt-row"><input type="checkbox" id="opt-wear" checked> Show wear and scratches</label>
+    <h4 class="opt-h eng">Tapes on file</h4>
+    <p class="note">Each tape saves as a .zip holding a WAV for each side, which plays in any audio app, plus the label details so it can come back into the rack on any device.</p>
+    <div class="sheet-btns" style="justify-content:flex-start"><button type="button" id="backup-all">Back up all tapes</button><button type="button" id="restore">Import tapes…</button></div>
     <h4 class="opt-h eng">Owner's notes</h4>
     <p>Each tape has two 15-minute sides. The counter shows seconds into the side, from 000 to 900, and always matches the tape in the deck.</p>
     <p>REC writes over whatever is on the tape where the head is, just like a real deck. Mic and sound files both go through the same tape path: band-limiting, saturation, wow and flutter, then hiss, crackle, dropouts and the head clunks. FF and REW take about 75 seconds for a full side. Flip the tape to use side B.</p>
@@ -448,7 +454,8 @@ html[data-skin="digital"] .face>.screw-f{display:none}
     <div class="rack-head">
       <h2>the rack</h2>
       <p>Each tape has two 15-minute sides. Recording writes over whatever is on the tape at the current position, just like the real thing.</p>
-      <button class="btn-new new" id="newtape">New blank tape</button>
+      <div class="rack-btns new"><button class="btn-dark" id="importtape">Import tape</button><button class="btn-new" id="newtape">New blank tape</button></div>
+      <input type="file" id="importinput" accept=".zip,application/zip" multiple hidden>
     </div>
     <div class="shelf" id="shelf"></div>
     <div class="options-row"><button class="cog" id="cog" aria-label="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.8 7.8 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.8 7.8 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.8 7.8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.8 7.8 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Options</button></div>
@@ -779,6 +786,7 @@ function renderRack(){
     else{const eb=document.createElement("button");eb.className="btn-dark";eb.textContent="Eject";eb.onclick=()=>doEject();btns.append(eb)}
     if(D.tape!==t){const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>go("#/label/"+t.id+"/"+(t.side||"A"));
       const tb=document.createElement("button");tb.className="btn-dark";tb.textContent="Turn over";tb.title="Show the other side's label. That side plays when you load it.";tb.onclick=()=>{t.side=(t.side||"A")==="A"?"B":"A";saveMeta(t);renderRack()};btns.append(rb,tb)}
+    const ex=document.createElement("button");ex.className="btn-dark";ex.textContent="Export";ex.title="Save this tape as a file (a WAV per side, in a .zip)";ex.onclick=()=>exportTapes([t],ex);btns.append(ex);
     const del=document.createElement("button");del.className="btn-dark danger";del.textContent="Throw out";
     del.onclick=()=>go("#/discard/"+t.id);
     btns.append(del);sl.append(btns);shelf.append(sl)}
@@ -984,6 +992,101 @@ $("#opt-wear").addEventListener("change",e=>{const v=e.target.checked?"on":"off"
   for(let i=0;i<5;i++){const x=rnd()*N,y=rnd()*N,r=20+rnd()*50;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(60,45,25,.06)");gr.addColorStop(1,"rgba(60,45,25,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
   document.documentElement.style.setProperty("--wear","url("+c.toDataURL("image/png")+")")}catch(e){}})();
 applySkin(document.documentElement.dataset.skin);
+
+/* ================= tapes on file: export and import =================
+   A tape file is a plain .zip: tape.json (labels, look, position) plus side-A.wav and side-B.wav
+   (22.05 kHz mono 16-bit, from the start of the side to the end of the last recording).
+   A backup holds one folder per tape. Import accepts either. */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(views){let c=0xffffffff;for(const v of views){for(let i=0;i<v.length;i++)c=CRC_T[(c^v[i])&255]^(c>>>8)}return (c^0xffffffff)>>>0}
+const enc=new TextEncoder();
+function zipBlob(files){ // files: [{name, parts:[Uint8Array...]}], stored (no compression)
+  const out=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),size=f.parts.reduce((a,p)=>a+p.length,0),crc=crc32(f.parts);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,size,true);lh.setUint32(22,size,true);lh.setUint16(26,nm.length,true);
+    out.push(new Uint8Array(lh.buffer),nm,...f.parts);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,size,true);ch.setUint32(24,size,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+size}
+  const cenSize=cen.reduce((a,p)=>a+p.length,0),end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,off,true);
+  return new Blob([...out,...cen,new Uint8Array(end.buffer)],{type:"application/zip"})}
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error("not a zip");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)throw new Error("bad zip");
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    const start=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(start,start+csize);
+    if(name.endsWith("/"))continue;
+    files[name]={method,raw}}
+  return {names:Object.keys(files),async get(name){const f=files[name];if(!f)return null;if(f.method===0)return f.raw;
+    if(f.method===8&&typeof DecompressionStream!=="undefined"){const ds=new Blob([f.raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(ds).arrayBuffer())}
+    throw new Error("unsupported compression")}}}
+const ZERO_CHUNK=new Int16Array(CHUNK);
+function wavParts(map){ // from sample 0 to the end of the last chunk that holds anything
+  const last=map.size?Math.max(...map.keys()):-1;if(last<0)return null;
+  const nS=Math.min(SIDE_LEN,(last+1)*CHUNK),h=new DataView(new ArrayBuffer(44)),w=(o,str)=>{for(let i=0;i<4;i++)h.setUint8(o+i,str.charCodeAt(i))};
+  w(0,"RIFF");h.setUint32(4,36+nS*2,true);w(8,"WAVE");w(12,"fmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);
+  h.setUint32(24,SR,true);h.setUint32(28,SR*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,nS*2,true);
+  const parts=[new Uint8Array(h.buffer)];for(let i=0;i<=last;i++){const c=map.get(i)||ZERO_CHUNK;const len=Math.min(CHUNK,nS-i*CHUNK);parts.push(new Uint8Array(c.buffer,c.byteOffset,len*2))}
+  return parts}
+const slug=x=>(x||"untitled").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"untitled";
+async function sidesOf(t){
+  if(D.tape===t)await saveDirty();
+  const m={};for(const side of ["A","B"])m[side]=(D.tape===t&&D.side===side)?D.chunks:await loadSide(t.id,side);return m}
+async function exportTapes(list,btn){
+  if(!list.length)return;const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Saving…"}
+  try{const files=[];let i=0;
+    for(const t of list){i++;const dir=list.length>1?String(i).padStart(2,"0")+"-"+slug(sideLabel(t,"A")||sideLabel(t,"B"))+"/":"";
+      if(D.tape===t)syncTapePos();
+      const meta={format:"ferrite-tape",version:1,labels:t.labels,shell:t.shell,ink:t.ink,tilt:t.tilt,position:t.p,side:t.side||"A",created:t.created,sampleRate:SR,sideSeconds:SIDE_SEC};
+      files.push({name:dir+"tape.json",parts:[enc.encode(JSON.stringify(meta,null,2))]});
+      const sides=await sidesOf(t);for(const side of ["A","B"]){const parts=wavParts(sides[side]);if(parts)files.push({name:dir+"side-"+side+".wav",parts})}}
+    const name=list.length>1?"ferrite-tapes-"+new Date().toISOString().slice(0,10)+".zip":"ferrite-tape-"+slug(sideLabel(list[0],"A")||sideLabel(list[0],"B"))+".zip";
+    await saveFile(name,zipBlob(files))}
+  catch(e){say("The tape couldn't be saved as a file ("+(e&&e.message||e)+").","warn")}
+  finally{if(btn){btn.disabled=false;btn.textContent=old}}}
+async function saveFile(name,blob){
+  if(window.FERRITE_ARTIFACT){const dl=window.claude&&await window.claude.use("downloads");if(!dl){say("Saving files isn't available in this view. Open the deck from its own web address to export tapes.","warn");return}
+    try{await dl.save({filename:name,data:blob})}catch(e){if(e&&e.code!=="declined")say("The file wasn't saved ("+(e.code||"error")+").","warn")}return}
+  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:"Tape file",accept:{"application/zip":[".zip"]}}]});const w=await h.createWritable();await w.write(blob);await w.close();return}
+    catch(e){if(e&&e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+async function wavToChunks(bytes){
+  const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let pcm=null;
+  if(dv.getUint32(0,false)===0x52494646){let p=12,fmt=null;while(p+8<=dv.byteLength){const id=dv.getUint32(p,false),sz=dv.getUint32(p+4,true);
+      if(id===0x666d7420)fmt={ch:dv.getUint16(p+10,true),rate:dv.getUint32(p+12,true),bits:dv.getUint16(p+22,true),tag:dv.getUint16(p+8,true)};
+      else if(id===0x64617461&&fmt&&fmt.tag===1&&fmt.ch===1&&fmt.bits===16&&fmt.rate===SR){const n=Math.min(sz,dv.byteLength-p-8)>>1;pcm=new Int16Array(n);for(let i=0;i<n;i++)pcm[i]=dv.getInt16(p+8+i*2,true);break}
+      p+=8+sz+(sz&1)}}
+  if(!pcm){ // any other audio: decode and resample to the tape's rate
+    ensureCtx();const ab=await ctx.decodeAudioData(bytes.slice().buffer);const len=Math.min(SIDE_LEN,Math.ceil(ab.duration*SR));
+    const off=new OfflineAudioContext(1,Math.max(1,len),SR);const src=off.createBufferSource();src.buffer=ab;src.connect(off.destination);src.start();
+    const f=(await off.startRendering()).getChannelData(0);pcm=new Int16Array(f.length);for(let i=0;i<f.length;i++)pcm[i]=clamp(f[i],-1,1)*32767|0}
+  const m=new Map(),n=Math.min(pcm.length,SIDE_LEN);
+  for(let i=0;i*CHUNK<n;i++){const c=new Int16Array(CHUNK);c.set(pcm.subarray(i*CHUNK,Math.min(n,(i+1)*CHUNK)));let any=false;for(let k=0;k<CHUNK;k++)if(c[k]){any=true;break}if(any)m.set(i,c)}
+  return m}
+async function importFiles(fileList){
+  let added=0,bad=0;const fresh=[];
+  for(const file of fileList){
+    try{const z=await unzip(await file.arrayBuffer());const metas=z.names.filter(n=>/(^|\/)tape\.json$/.test(n));if(!metas.length)throw new Error("no tape.json");
+      for(const mn of metas){const dir=mn.slice(0,mn.length-"tape.json".length);const meta=JSON.parse(new TextDecoder().decode(await z.get(mn)));
+        if(meta.format!=="ferrite-tape")throw new Error("not a tape");
+        const t=newTape(Object.assign({A:"",B:""},meta.labels),{shell:+meta.shell||0,ink:+meta.ink||0,tilt:+meta.tilt||0,p:clamp(+meta.position||0,0,SIDE_SEC),side:meta.side==="B"?"B":"A"});
+        for(const side of ["A","B"]){const wav=await z.get(dir+"side-"+side+".wav");if(!wav)continue;const m=await wavToChunks(wav);t.used[side]=[...m.keys()];await putChunks(t.id,side,[...m.entries()],m)}
+        tapes.push(t);if(!store.ok)store.memTapes=tapes;await saveMeta(t);added++;fresh.push(t.id)}}
+    catch(e){bad++}}
+  renderRack();
+  for(const id of fresh){const el=document.querySelector('.slot[data-id="'+id+'"]');if(el){el.classList.add("fresh");el.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+  if(bad)say(bad===1&&!added?"That file isn't a Ferrite tape. Tape files are the .zip files made by Export or Back up all tapes.":added+" tape"+(added===1?"":"s")+" imported, but "+bad+" file"+(bad===1?" wasn't a":"s weren't")+" Ferrite tape"+(bad===1?"":"s")+".","warn");
+  return added}
+$("#importtape").onclick=()=>$("#importinput").click();
+$("#restore").onclick=()=>$("#importinput").click();
+$("#importinput").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const n=await importFiles(fs);if(n&&!$("#scr-options").hidden)goBack()};
+$("#backup-all").onclick=e=>exportTapes(tapes.slice(),e.currentTarget);
 
 /* ================= rotary dials ================= */
 function Knob(el,key,initial,onChange){

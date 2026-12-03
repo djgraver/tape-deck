@@ -1,7 +1,7 @@
 /* Ferrite tape deck service worker.
    Versioned precache of the whole app shell; navigations always get the cached index.html;
    other assets are cache-first with a 3 s network fallback. The app makes no other network calls. */
-const CACHE = "ferrite-v7";
+const CACHE = "ferrite-v8";
 const PRECACHE = [
   "./",
   "./index.html",
