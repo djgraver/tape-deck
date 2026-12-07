@@ -169,21 +169,30 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 
 /* ---------- rack ---------- */
 .rack{display:flex;flex-direction:column;gap:14px}
-.rack-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.rack-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
 .rack-head h2{margin:0;font-family:var(--f-hand);font-weight:400;font-size:44px;line-height:1;color:var(--text);transform:rotate(-1.5deg)}
 .rack-head p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
 .rack-head .new{margin-left:auto}
 .rack-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rack-btns .btn-dark{padding:9px 14px;font-size:13px}
-.slot.fresh{animation:fresh 1.6s ease-out}@keyframes fresh{0%{box-shadow:0 0 0 3px #ffb340,inset 0 2px 6px rgba(0,0,0,.45)}100%{box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}}
-.shelf{background:linear-gradient(180deg,var(--walnut),var(--walnut-dk));border-radius:6px;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.45)}
-.slot{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:5px;background:rgba(0,0,0,.25);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);min-width:0}
+.slot.fresh{animation:fresh 1.6s ease-out}@keyframes fresh{0%{box-shadow:inset 0 0 0 3px #ffb340}100%{box-shadow:inset 0 0 0 3px rgba(255,179,64,0)}}
+:root{--rk-frame:linear-gradient(90deg,var(--walnut-dk),var(--walnut) 40%,var(--walnut-dk));--rk-board:linear-gradient(180deg,var(--alu),var(--alu-2));--rk-edge:#e9e6df;--rk-back:#211c17}
+/* a real rack: framed cabinet, dark back, tapes standing on boards with uprights between them */
+.shelf{position:relative;background:var(--rk-frame);border-radius:6px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.shelf-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));background:var(--rk-back);border-radius:3px;box-shadow:inset 0 6px 16px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.6);overflow:hidden}
+.slot{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 12px 26px;min-width:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 8%,transparent 92%,rgba(0,0,0,.35));border-right:4px solid transparent;border-image:var(--rk-board) 1}
+.slot::after{content:"";position:absolute;left:-4px;right:-4px;bottom:0;height:14px;background:var(--rk-board);box-shadow:inset 0 1px 0 var(--rk-edge),0 -6px 10px rgba(0,0,0,.45);z-index:1}
+.slot>*{position:relative;z-index:2}
 .slot .cassette{cursor:pointer;transition:transform .15s}
 .slot .cassette:hover{transform:translateY(-3px) rotate(-.6deg)}
 .slot.in-deck .ghost{aspect-ratio:1.574;border:2px dashed rgba(255,255,255,.18);border-radius:5%/8%;display:grid;place-items:center;text-align:center;padding:8px;color:var(--muted);font-size:13px;letter-spacing:.08em}
 .slot.in-deck .ghost em{display:block;font-style:normal;font-family:var(--f-hand);font-size:26px;color:var(--text);letter-spacing:0}
 .usage{font-size:12px;color:#d9cdb9;display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
-.slot-btns{display:flex;gap:6px;flex-wrap:wrap}
+.slot-btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot-btns .btn-dark{grid-column:span 2;padding:6px 4px;white-space:nowrap;background:rgba(0,0,0,.35)}
+.slot-btns .btn-dark.half{grid-column:span 3}
+.slot-btns .btn-dark.full{grid-column:1/-1}
+.usage{color:#e2d8c6}
 .btn-dark{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:5px 10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
 .btn-dark:hover{background:rgba(255,255,255,.16)}
 .btn-dark.danger{border-color:#b4553f;color:#ffcfbf}
@@ -194,6 +203,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .sheet{width:min(560px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,var(--alu),var(--alu-2));color:var(--engrave);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 #f2efe9;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
 .sheet.wide{width:min(680px,100%)}
 .sheet-head{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.18);box-shadow:0 1px 0 rgba(255,255,255,.55)}
+.sheet-head h3,.opt-h{font-family:var(--f-ui);color:#2c2a26;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .sheet-head h3{margin:0;font-size:16px;letter-spacing:.1em;font-weight:700}
 .back{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(180deg,#e6e3dc,#bdb9b1);border:1px solid #8a867e;border-radius:4px;padding:6px 12px 6px 8px;font-family:var(--f-ui);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--engrave);box-shadow:0 2px 0 #77736b}
 .back svg{width:16px;height:16px}
@@ -203,6 +213,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .label-paper .side{position:absolute;left:16px;top:10px;font-family:var(--f-ui);font-weight:700;font-size:34px;color:var(--engrave)}
 .label-paper.side-b{padding:14px 56px 22px 16px}.label-paper.side-b .side{left:auto;right:16px}
 .label-paper input{width:100%;border:0;border-bottom:1px solid var(--paper-line);background:transparent;font-family:var(--f-hand);font-size:46px;line-height:1.1;color:var(--ink,#1f3a93);padding:0 2px;outline:none}
+.shell-pick{display:flex;align-items:center;gap:10px;font-family:var(--f-ui);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#2c2a26}
+.shell-pick select{font-family:var(--f-ui);font-size:15px;padding:5px 8px;border-radius:4px;border:1px solid #8a867e;background:#f1eee8;color:#2c2a26}
+.shell-swatch{position:relative;width:38px;height:24px;border-radius:4px;background:var(--sb,#26241f);box-shadow:inset 0 0 0 2px var(--se,#0f0e0c)}
+.shell-swatch i{position:absolute;left:5px;right:5px;top:4px;height:10px;border-radius:2px;background:linear-gradient(180deg,#f3eedf 60%,var(--ss,#c9472f) 60%)}
 .sheet-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .sheet-btns button{font-family:var(--f-ui);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;border-radius:4px;padding:9px 16px;border:1px solid #8a867e;background:linear-gradient(180deg,#e6e3dc,#bdb9b1);box-shadow:0 2px 0 #77736b;color:var(--engrave)}
 .sheet-btns button.primary{background:linear-gradient(180deg,#3a3733,#55524c);color:#f0ece4;border-color:#2a2825}
@@ -215,11 +229,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lamp-amber);out
 .update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--paper);color:#222;border:0;border-radius:6px;padding:11px 16px;font-family:var(--f-ui);font-weight:700;letter-spacing:.06em;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 /* ---------- wear: scratches, scuffs and grime (texture generated at runtime into --wear) ---------- */
 .face{isolation:isolate}
-.face::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--wear,none);background-size:520px 520px;opacity:var(--wear-o,.75)}
-.cheek::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--wear,none);background-size:300px 300px;opacity:.5}
-.cassette::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:var(--wear,none);background-size:260px 260px;opacity:.45}
+.face::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--wear,none);background-size:520px 520px;opacity:calc(var(--wear-o,.75) * .7)}
+.cheek::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:var(--wear,none);background-size:300px 300px;opacity:.35}
+.cassette::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:var(--wear,none);background-size:260px 260px;opacity:.3;background-position:var(--wp,0 0)}
 .key{position:relative}
-.key::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 55% 40% at 50% 62%,rgba(70,58,40,.16),transparent 70%),var(--wear,none);background-size:auto,180px 180px;opacity:.9}
+.key::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 55% 40% at var(--gx,50%) var(--gy,62%),rgba(70,58,40,var(--ga,.12)),transparent 70%),var(--wear,none);background-size:auto,var(--ws,180px) var(--ws,180px);background-position:0 0,var(--wp,0 0);opacity:.6;transform:var(--wt,none)}
 html[data-wear="off"] .face::before,html[data-wear="off"] .cheek::before,html[data-wear="off"] .cassette::after,html[data-wear="off"] .key::after{display:none}
 
 /* ---------- Heirloom '66: cream bakelite, walnut, brass ---------- */
@@ -288,7 +302,7 @@ html[data-skin="midnight"] .well{background:#0a0a0b;box-shadow:inset 0 2px 6px #
 html[data-skin="midnight"] .key{background:linear-gradient(180deg,#3a3a3d,#1e1e20 80%);box-shadow:0 4px 0 #000,0 5px 6px rgba(0,0,0,.6);color:#e6e6e6;border-radius:2px}
 html[data-skin="midnight"] .key:active,html[data-skin="midnight"] .key.down{background:linear-gradient(180deg,#2a2a2c,#161617);box-shadow:0 1px 0 #000;color:#ffb340}
 html[data-skin="midnight"] .key.rec svg{color:#ff5a3a}
-html[data-skin="midnight"] .key::after{opacity:.6}
+html[data-skin="midnight"] .key::after{opacity:.45}
 html[data-skin="midnight"] .flip,html[data-skin="midnight"] .small-btn{background:linear-gradient(90deg,#3a3a3d,#1e1e20);color:#e6e6e6;border-color:#000;box-shadow:2px 0 0 #000}
 html[data-skin="midnight"] .counter{background:#000;box-shadow:inset 0 2px 5px #000,0 0 0 1px #4a4a4e}
 html[data-skin="midnight"] .knob .cap{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 3deg,rgba(0,0,0,.3) 3deg 6deg),radial-gradient(circle at 35% 30%,#4a4a4e,#1a1a1c 70%);box-shadow:0 4px 6px rgba(0,0,0,.7),0 0 0 2px #000}
@@ -328,6 +342,111 @@ html[data-skin="digital"] .lamp.on.play b{background:#7ff6e0;box-shadow:0 0 10px
 html[data-skin="digital"] .lamp b{border-radius:2px;width:14px;height:6px}
 html[data-skin="digital"] .face>.screw-f{display:none}
 
+/* ---------- Silver '94: silver plastic mini hi-fi, blue LCD ---------- */
+html[data-skin="silver"] .lid{background:linear-gradient(180deg,#e9ecef,#a9afb6);border-radius:10px 10px 0 0;margin:0 8px}
+html[data-skin="silver"] .deck{grid-template-columns:14px 1fr 14px;border-radius:12px;overflow:hidden}
+html[data-skin="silver"] .cheek{background:linear-gradient(90deg,#7d848c,#c9ced4 50%,#7d848c)}
+html[data-skin="silver"] .cheek::after{background:none}
+html[data-skin="silver"] .feet i{background:#5d636a;border-radius:0 0 40% 40%}
+html[data-skin="silver"] .face{background:linear-gradient(180deg,#e4e7ea,#b9bfc6 55%,#a6adb5);border-top:1px solid #f6f8fa;border-bottom:3px solid #6e757d;--wear-o:.4}
+html[data-skin="silver"] .eng{color:#2c3540;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[data-skin="silver"] .brand{font-style:italic;letter-spacing:.08em}
+html[data-skin="silver"] .brand-row{border-bottom-color:#8a929b}
+html[data-skin="silver"] .door{border-radius:16px 16px 40px 16px;box-shadow:0 0 0 2px #6e757d,inset 0 6px 18px rgba(0,0,0,.85);background:linear-gradient(180deg,#1b2430,#0b1018)}
+html[data-skin="silver"] .meter-box{background:#1d2836;border-radius:10px;box-shadow:inset 0 2px 6px #000,0 0 0 2px #6e757d}
+html[data-skin="silver"] #vu{border-radius:6px}
+html[data-skin="silver"] .well{background:#7d848c;border-radius:12px;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+html[data-skin="silver"] .key{background:linear-gradient(180deg,#f2f4f6,#c3c9cf 60%,#9aa1a9);box-shadow:0 4px 0 #5d636a,0 5px 6px rgba(0,0,0,.35);border-radius:20px 20px 8px 8px;color:#253040}
+html[data-skin="silver"] .key:active,html[data-skin="silver"] .key.down{background:linear-gradient(180deg,#c9d8ea,#a8bdd6);box-shadow:0 1px 0 #5d636a;color:#0b4fa8}
+html[data-skin="silver"] .key.rec svg{color:#d12a2a}
+html[data-skin="silver"] .flip,html[data-skin="silver"] .small-btn{background:linear-gradient(90deg,#f2f4f6,#b3bac1);color:#253040;border-radius:10px;box-shadow:2px 0 0 #5d636a}
+html[data-skin="silver"] .counter{background:#9ec8ff;box-shadow:inset 0 2px 5px rgba(0,0,0,.5),0 0 0 2px #6e757d;border-radius:6px;gap:0}
+html[data-skin="silver"] .drum{background:none;color:#0d1f3a;font-family:var(--f-mono)}
+html[data-skin="silver"] .knob .cap{background:radial-gradient(circle at 35% 30%,#ffffff,#b9c0c7 55%,#7d848c);box-shadow:0 4px 6px rgba(0,0,0,.4),0 0 0 2px #6e757d}
+html[data-skin="silver"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#eef1f4,#aab1b9 70%)}
+html[data-skin="silver"] .knob .ticks i{background:#3a4552}
+html[data-skin="silver"] .knob .ptr::after{background:#1a6be0}
+html[data-skin="silver"] .vents i{background:#5d636a;box-shadow:none;width:18px;height:3px;border-radius:2px}
+html[data-skin="silver"] .vents{flex-direction:column;gap:3px}
+html[data-skin="silver"] .vents i:nth-child(n+4){display:none}
+html[data-skin="silver"] .lamp.on.play b{background:#4aa8ff;box-shadow:0 0 10px #4aa8ff}
+html[data-skin="silver"] .face>.screw-f{display:none}
+
+/* ---------- Clear '99: translucent sea-glass plastic ---------- */
+html[data-skin="clear"] .lid{background:linear-gradient(180deg,rgba(120,210,210,.95),rgba(40,150,160,.95));border-radius:24px 24px 0 0;margin:0 14px}
+html[data-skin="clear"] .deck{border-radius:26px;overflow:hidden;grid-template-columns:18px 1fr 18px}
+html[data-skin="clear"] .cheek{background:linear-gradient(90deg,#1f8c96,#5cc9c9 50%,#1f8c96)}
+html[data-skin="clear"] .cheek::after{background:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 2px,transparent 2px 7px)}
+html[data-skin="clear"] .feet i{background:rgba(60,170,175,.9);border-radius:0 0 50% 50%}
+html[data-skin="clear"] .face{background:repeating-linear-gradient(180deg,rgba(255,255,255,.10) 0 2px,transparent 2px 6px),linear-gradient(160deg,#e9f7f6,#cdebea 50%,#b7e0df);border-top:0;border-bottom:3px solid #6fbcbc;--wear-o:.35}
+html[data-skin="clear"] .eng{color:#1d5c63;text-shadow:0 1px 0 rgba(255,255,255,.7);text-transform:lowercase;letter-spacing:.06em}
+html[data-skin="clear"] .brand{color:#16808a;font-size:23px;letter-spacing:.02em}
+html[data-skin="clear"] .brand-row{border-bottom-color:#7cc6c6;box-shadow:none}
+html[data-skin="clear"] .door{border-radius:30px;box-shadow:0 0 0 3px rgba(40,150,160,.6),inset 0 6px 18px rgba(0,0,0,.6);background:linear-gradient(180deg,rgba(20,70,80,.95),rgba(8,30,36,.98))}
+html[data-skin="clear"] .meter-box{background:rgba(25,110,120,.85);border-radius:999px;box-shadow:inset 0 2px 6px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.5)}
+html[data-skin="clear"] #vu{border-radius:999px}
+html[data-skin="clear"] .well{background:rgba(40,150,160,.35);border-radius:20px;box-shadow:inset 0 2px 5px rgba(0,60,70,.35)}
+html[data-skin="clear"] .key{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(190,235,235,.9));box-shadow:0 4px 0 #59adad,0 5px 8px rgba(0,60,70,.25);border-radius:999px;color:#1d5c63}
+html[data-skin="clear"] .linein .key{border-radius:999px}
+html[data-skin="clear"] .key:active,html[data-skin="clear"] .key.down{background:linear-gradient(180deg,#8fe0dc,#5cc9c9);box-shadow:0 1px 0 #59adad;color:#063c42}
+html[data-skin="clear"] .key.rec svg{color:#e0465a}
+html[data-skin="clear"] .flip,html[data-skin="clear"] .small-btn{background:rgba(255,255,255,.9);color:#1d5c63;border-radius:999px;box-shadow:2px 0 0 #59adad}
+html[data-skin="clear"] .counter{background:rgba(10,50,56,.9);border-radius:12px;box-shadow:inset 0 2px 5px #000,0 0 0 2px rgba(255,255,255,.5);gap:0}
+html[data-skin="clear"] .drum{background:none;color:#ffb35a;text-shadow:0 0 6px rgba(255,170,70,.6);font-family:var(--f-mono)}
+html[data-skin="clear"] .knob .cap{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(110,200,200,.9) 60%,#2a9aa4);box-shadow:0 4px 8px rgba(0,60,70,.35)}
+html[data-skin="clear"] .knob .cap::before{background:radial-gradient(circle at 40% 30%,#fff,#c8eeee 70%)}
+html[data-skin="clear"] .knob .ticks i{background:#2a7d84}
+html[data-skin="clear"] .knob .ptr::after{background:#ff8a3a}
+html[data-skin="clear"] .vents i{background:rgba(40,150,160,.55);box-shadow:none;width:12px;height:12px;border-radius:50%}
+html[data-skin="clear"] .vents i:nth-child(n+6){display:none}
+html[data-skin="clear"] .lamp b{border-radius:50%}
+html[data-skin="clear"] .face>.screw-f{display:none}
+
+/* ---------- Aurora '31: dark glass slab, light under the surface ---------- */
+html[data-skin="aurora"] body{}
+html[data-skin="aurora"] .lid{background:linear-gradient(90deg,#3a1f6b,#1b6b8a,#6b1f5a);height:4px;margin:0 30px;border-radius:4px 4px 0 0;filter:blur(.3px)}
+html[data-skin="aurora"] .deck{grid-template-columns:3px 1fr 3px;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(90,120,255,.18)}
+html[data-skin="aurora"] .cheek{background:linear-gradient(180deg,#7a5cff,#2fd6c8 50%,#ff5fa8)}
+html[data-skin="aurora"] .cheek::after{background:none}
+html[data-skin="aurora"] .feet i{background:transparent}
+html[data-skin="aurora"] .face{background:radial-gradient(60% 80% at 15% 0%,rgba(122,92,255,.22),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(47,214,200,.16),transparent 70%),linear-gradient(180deg,#121420,#0a0b12);color:#d9dcf5;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.06);--wear-o:.25}
+html[data-skin="aurora"] .eng{color:#c9cdf0;text-shadow:none;text-transform:none;letter-spacing:.14em;font-weight:500}
+html[data-skin="aurora"] .brand{font-weight:500;letter-spacing:.5em;background:linear-gradient(90deg,#b9a8ff,#7fe9df);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin="aurora"] .brand-row{border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
+html[data-skin="aurora"] .door{border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12),inset 0 0 30px rgba(122,92,255,.18);background:linear-gradient(180deg,#0c0d16,#05060b)}
+html[data-skin="aurora"] .door .glass{background:linear-gradient(115deg,rgba(255,255,255,.07) 0 22%,transparent 22%)}
+html[data-skin="aurora"] .meter-box{background:#05060b;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 24px rgba(47,214,200,.12)}
+html[data-skin="aurora"] #vu{border-radius:10px}
+html[data-skin="aurora"] .well{background:rgba(255,255,255,.03);border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+html[data-skin="aurora"] .key{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:12px;color:#c9cdf0;transition:background .2s,box-shadow .2s,color .2s}
+html[data-skin="aurora"] .key:active,html[data-skin="aurora"] .key.down{transform:none;background:linear-gradient(180deg,rgba(122,92,255,.30),rgba(47,214,200,.18));box-shadow:inset 0 0 0 1px rgba(160,200,255,.5),0 0 18px rgba(110,140,255,.35);color:#fff}
+html[data-skin="aurora"] .key.rec svg{color:#ff5fa8}
+html[data-skin="aurora"] .key span{font-weight:500;letter-spacing:.2em}
+html[data-skin="aurora"] .flip,html[data-skin="aurora"] .small-btn{background:rgba(255,255,255,.05);color:#c9cdf0;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:10px}
+html[data-skin="aurora"] .counter{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:10px;gap:0}
+html[data-skin="aurora"] .drum{background:none;color:#e6e8ff;text-shadow:0 0 10px rgba(140,160,255,.8);font-family:var(--f-ui);font-weight:500}
+html[data-skin="aurora"] .knob .ticks i{background:rgba(200,205,240,.35)}
+html[data-skin="aurora"] .knob .ticks i.major{background:rgba(200,205,240,.7)}
+html[data-skin="aurora"] .knob .cap{background:conic-gradient(from 200deg,#7a5cff,#2fd6c8,#ff5fa8,#7a5cff);box-shadow:0 0 16px rgba(110,140,255,.4)}
+html[data-skin="aurora"] .knob .cap::before{inset:3px;background:radial-gradient(circle at 40% 30%,#1b1d2c,#0a0b12 70%);box-shadow:none}
+html[data-skin="aurora"] .knob .ptr::after{background:#fff;box-shadow:0 0 6px #fff;width:2px;margin-left:-1px}
+html[data-skin="aurora"] .vents{display:none}
+html[data-skin="aurora"] .power b{background:#7fe9df;box-shadow:0 0 10px #7fe9df}
+html[data-skin="aurora"] .lamp b{width:16px;height:3px;border-radius:2px}
+html[data-skin="aurora"] .lamp.on.play b{background:#7fe9df;box-shadow:0 0 10px #7fe9df}
+html[data-skin="aurora"] .lamp.on.rec b{background:#ff5fa8;box-shadow:0 0 10px #ff5fa8}
+html[data-skin="aurora"] .lamp.on.tape b{background:#b9a8ff;box-shadow:0 0 10px #b9a8ff}
+html[data-skin="aurora"] .face>.screw-f{display:none}
+
+/* ---------- the tape rack, in each finish ---------- */
+html[data-skin="heirloom"]{--rk-frame:linear-gradient(90deg,#3b2414,#6b4427 40%,#3b2414);--rk-board:linear-gradient(180deg,#efe5cc,#d2c29c);--rk-edge:#b08a3e;--rk-back:#2a190d}
+html[data-skin="spaceage"]{--rk-frame:linear-gradient(90deg,#c84814,#f07a2a 50%,#c84814);--rk-board:linear-gradient(180deg,#fdfcf8,#e2ded5);--rk-edge:#cfcbc2;--rk-back:#3a2a22}
+html[data-skin="midnight"]{--rk-frame:linear-gradient(90deg,#0c0c0d,#2a2a2c 50%,#0c0c0d);--rk-board:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#2a2a2d,#141415);--rk-edge:#4a4a4e;--rk-back:#070708}
+html[data-skin="digital"]{--rk-frame:linear-gradient(90deg,#222427,#3a3d41 50%,#222427);--rk-board:linear-gradient(180deg,#45494e,#2c2f32);--rk-edge:#5a5e63;--rk-back:#141517}
+html[data-skin="silver"]{--rk-frame:linear-gradient(90deg,#7d848c,#c9ced4 50%,#7d848c);--rk-board:linear-gradient(180deg,#e4e7ea,#a6adb5);--rk-edge:#f6f8fa;--rk-back:#1d2530}
+html[data-skin="clear"]{--rk-frame:linear-gradient(90deg,#1f8c96,#5cc9c9 50%,#1f8c96);--rk-board:linear-gradient(180deg,rgba(233,247,246,.95),rgba(183,224,223,.95));--rk-edge:#ffffff;--rk-back:#0d3a40}
+html[data-skin="aurora"]{--rk-frame:linear-gradient(180deg,#7a5cff,#2fd6c8 50%,#ff5fa8);--rk-board:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));--rk-edge:rgba(255,255,255,.25);--rk-back:#07080d}
+
 /* ---------- options ---------- */
 .options-row{display:flex;justify-content:center;padding-top:8px}
 .cog{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:8px 16px 8px 10px;color:var(--text);font-family:var(--f-ui);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
@@ -354,30 +473,31 @@ html[data-skin="digital"] .face>.screw-f{display:none}
 <button class="update" id="update" hidden>A new version of the deck is ready. Tap to update.</button>
 <div class="overlay" id="dlg-label" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dl-title">
-    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="dl-title">Write the label</h3></div>
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 id="dl-title">Write the label</h3></div>
     <form id="label-form" class="label-paper"><span class="side" id="dl-side">A</span><input id="label-input" maxlength="40" autocomplete="off" aria-label="Label text"></form>
+    <div class="shell-pick"><label for="shell-select">Tape colour</label><span class="shell-swatch" id="shell-swatch" aria-hidden="true"><i></i></span><select id="shell-select"></select></div>
     <div class="sheet-btns"><button type="button" data-back>Cancel</button><button type="submit" form="label-form" class="primary">Save label</button></div>
   </div>
 </div>
 <div class="overlay" id="dlg-discard" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dd-title">
-    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="dd-title">Throw out this tape?</h3></div>
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 id="dd-title">Throw out this tape?</h3></div>
     <p id="dd-text"></p>
     <div class="sheet-btns"><button type="button" data-back>Keep it</button><button type="button" class="danger" id="dd-yes">Throw it out</button></div>
   </div>
 </div>
 <div class="overlay" id="scr-options" hidden>
   <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="do-title">
-    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 class="eng" id="do-title">Options</h3></div>
+    <div class="sheet-head"><button class="back" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</button><h3 id="do-title">Options</h3></div>
     <div class="skin-grid" id="skin-grid" role="group" aria-label="Deck finish"></div>
     <label class="opt-row"><input type="checkbox" id="opt-wear" checked> Show wear and scratches</label>
-    <h4 class="opt-h eng">Tapes on file</h4>
+    <h4 class="opt-h">Tapes on file</h4>
     <p class="note">Each tape saves as a .zip holding a WAV for each side, which plays in any audio app, plus the label details so it can come back into the rack on any device.</p>
     <div class="sheet-btns" style="justify-content:flex-start"><button type="button" id="backup-all">Back up all tapes</button><button type="button" id="restore">Import tapes…</button></div>
-    <h4 class="opt-h eng">Owner's notes</h4>
+    <h4 class="opt-h">Owner's notes</h4>
     <p>Each tape has two 15-minute sides. The counter shows seconds into the side, from 000 to 900, and always matches the tape in the deck.</p>
     <p>REC writes over whatever is on the tape where the head is, just like a real deck. Mic and sound files both go through the same tape path: band-limiting, saturation, wow and flutter, then hiss, crackle, dropouts and the head clunks. FF and REW take about 75 seconds for a full side. Flip the tape to use side B.</p>
-    <p>Label tapes from the rack. <b>Turn over</b> shows a tape's other side, and that's the side that plays when you load it.</p>
+    <p>Label tapes from the rack. <b>Flip</b> on a rack tape turns it over, and that's the side that plays when you load it.</p>
     <div class="status-row" id="off-status"><b></b><span>Checking offline readiness…</span></div>
     <div class="status-row" id="persist-status"><b></b><span>Checking storage…</span></div>
     <p class="note" id="store-status">Tapes are stored in this browser.</p>
@@ -452,12 +572,10 @@ html[data-skin="digital"] .face>.screw-f{display:none}
 
   <section class="rack" aria-label="Tape rack">
     <div class="rack-head">
-      <h2>the rack</h2>
-      <p>Each tape has two 15-minute sides. Recording writes over whatever is on the tape at the current position, just like the real thing.</p>
       <div class="rack-btns new"><button class="btn-dark" id="importtape">Import tape</button><button class="btn-new" id="newtape">New blank tape</button></div>
       <input type="file" id="importinput" accept=".zip,application/zip" multiple hidden>
     </div>
-    <div class="shelf" id="shelf"></div>
+    <div class="shelf"><div class="shelf-in" id="shelf"></div></div>
     <div class="options-row"><button class="cog" id="cog" aria-label="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.8 7.8 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.8 7.8 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.8 7.8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.8 7.8 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Options</button></div>
     <p class="foot" id="foot">Tapes are kept in this browser, so your recordings are still here after a reload. They don't sync to other devices.</p>
   </section>
@@ -470,7 +588,8 @@ const SR=22050, SIDE_SEC=900, SIDE_LEN=SR*SIDE_SEC, CHUNK=SR*4, NCHUNK=Math.ceil
 const TAPE_V=47.6, HUB=11, RMAX=22.5;              // mm
 const WIND_X=12;                                    // wind speed multiple (a side takes ~75 s)
 const GEAR=1.5;                                     // counter turns per take-up reel turn
-const SHELLS=[{b:"#26241f",e:"#0f0e0c",s:"#c9472f"},{b:"#e6dcc3",e:"#ada185",s:"#2f6f8f"},{b:"#8e8f8b",e:"#55564f",s:"#d9a521"},{b:"#3b4f6b",e:"#1e2a3a",s:"#e8e2d0"},{b:"#9c2f25",e:"#5a1812",s:"#1f1f1f"},{b:"#c7c2b6",e:"#8d887d",s:"#3c7a44"}];
+const SHELLS=[{b:"#26241f",e:"#0f0e0c",s:"#c9472f",n:"Black"},{b:"#e6dcc3",e:"#ada185",s:"#2f6f8f",n:"Cream"},{b:"#8e8f8b",e:"#55564f",s:"#d9a521",n:"Grey"},{b:"#3b4f6b",e:"#1e2a3a",s:"#e8e2d0",n:"Navy"},{b:"#9c2f25",e:"#5a1812",s:"#1f1f1f",n:"Brick"},{b:"#c7c2b6",e:"#8d887d",s:"#3c7a44",n:"Stone"},{b:"#c8302a",e:"#7a1712",s:"#f0e6d2",n:"Cherry red"}];
+const NEW_SHELLS=6;
 const INKS=["#1f3a93","#1b1b1b","#9e1f1f","#1f5a35","#3b2a7a"];
 const $=s=>document.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -750,7 +869,7 @@ function drawReels(c,frac,aL,aR){
 function cassetteEl(t,side,opts){
   const sh=SHELLS[t.shell%SHELLS.length];
   const el=document.createElement("div");el.className="cassette"+(side==="B"?" side-b":"");
-  el.style.setProperty("--shell",sh.b);el.style.setProperty("--shell-edge",sh.e);el.style.setProperty("--stripe",sh.s);
+  el.style.setProperty("--shell",sh.b);el.style.setProperty("--shell-edge",sh.e);el.style.setProperty("--stripe",sh.s);{let hsh=0;for(const ch of t.id)hsh=(hsh*31+ch.charCodeAt(0))>>>0;el.style.setProperty("--wp",(hsh%260)+"px "+((hsh>>9)%260)+"px")}
   el.style.setProperty("--ink",INKS[t.ink%INKS.length]);el.style.setProperty("--tilt",(t.tilt||0)+"deg");
   for(const [l,tp] of [["2.5%","4%"],["94.3%","4%"],["2.5%","88%"],["94.3%","88%"]]){const sc=document.createElement("i");sc.className="screw";sc.style.left=l;sc.style.top=tp;el.append(sc)}
   const lab=document.createElement("div");lab.className="c-label";
@@ -783,14 +902,19 @@ function renderRack(){
     const u=document.createElement("div");u.className="usage";sl.append(u);
     const btns=document.createElement("div");btns.className="slot-btns";
     if(D.tape!==t){const lb=document.createElement("button");lb.className="btn-dark";lb.textContent="Load";lb.onclick=()=>loadTape(t);btns.append(lb)}
-    else{const eb=document.createElement("button");eb.className="btn-dark";eb.textContent="Eject";eb.onclick=()=>doEject();btns.append(eb)}
+    else{const eb=document.createElement("button");eb.className="btn-dark full";eb.textContent="Eject";eb.onclick=()=>doEject();btns.append(eb)}
     if(D.tape!==t){const rb=document.createElement("button");rb.className="btn-dark";rb.textContent="Relabel";rb.onclick=()=>go("#/label/"+t.id+"/"+(t.side||"A"));
-      const tb=document.createElement("button");tb.className="btn-dark";tb.textContent="Turn over";tb.title="Show the other side's label. That side plays when you load it.";tb.onclick=()=>{t.side=(t.side||"A")==="A"?"B":"A";saveMeta(t);renderRack()};btns.append(rb,tb)}
-    const ex=document.createElement("button");ex.className="btn-dark";ex.textContent="Export";ex.title="Save this tape as a file (a WAV per side, in a .zip)";ex.onclick=()=>exportTapes([t],ex);btns.append(ex);
-    const del=document.createElement("button");del.className="btn-dark danger";del.textContent="Throw out";
+      const tb=document.createElement("button");tb.className="btn-dark";tb.textContent="Flip";tb.title="Turn the tape over to show the other side. That side plays when you load it.";tb.onclick=()=>{t.side=(t.side||"A")==="A"?"B":"A";saveMeta(t);renderRack()};btns.append(rb,tb)}
+    const ex=document.createElement("button");ex.className="btn-dark half";ex.textContent="Export";ex.title="Save this tape as a file (a WAV per side, in a .zip)";ex.onclick=()=>exportTapes([t],ex);btns.append(ex);
+    const del=document.createElement("button");del.className="btn-dark danger half";del.textContent="Throw out";
     del.onclick=()=>go("#/discard/"+t.id);
     btns.append(del);sl.append(btns);shelf.append(sl)}
-  renderRackUsage()}
+  padRack();renderRackUsage()}
+/* fill the last row with empty bays so every shelf board runs the full width of the rack */
+function padRack(){const shelf=$("#shelf");shelf.querySelectorAll(".slot.empty").forEach(e=>e.remove());
+  const cols=getComputedStyle(shelf).gridTemplateColumns.split(" ").filter(Boolean).length||1,n=shelf.children.length,extra=(cols-n%cols)%cols;
+  for(let i=0;i<extra;i++){const e=document.createElement("div");e.className="slot empty";e.setAttribute("aria-hidden","true");shelf.append(e)}}
+window.addEventListener("resize",()=>{clearTimeout(padRack.t);padRack.t=setTimeout(padRack,120)});
 
 /* counter drums */
 const strips=[...document.querySelectorAll("#counter .strip")];
@@ -798,7 +922,7 @@ strips.forEach(s=>{for(let i=0;i<=10;i++){const d=document.createElement("div");
 function drawCounter(pos,moving){
   // seconds into the side, 000-900. Each drum shows a whole digit and only rolls in the last
   // quarter-second before it changes, the way a geared counter clicks over.
-  const n=Math.floor(pos+1e-6),fr=pos-n,r=moving&&fr>.75&&document.documentElement.dataset.skin!=="digital"?(fr-.75)/.25:0;
+  const n=Math.floor(pos+1e-6),fr=pos-n,r=moving&&fr>.75&&!skinOf(document.documentElement.dataset.skin).digits?(fr-.75)/.25:0;
   const u=n%10+r,t=Math.floor(n/10)%10+(n%10===9?r:0),h=Math.floor(n/100)%10+(n%100===99?r:0);
   [h,t,u].forEach((p,i)=>{strips[i].style.transform="translateY("+(-p*1.25)+"em)"})}
 /* VU meter */
@@ -836,6 +960,34 @@ function drawVU(dt){
     g.font="700 "+Math.round(h*.11)+"px "+font;g.fillStyle=P.sub;g.textAlign="left";g.fillText("vu",x0,h*.84);g.textAlign="right";g.fillText(D.mode==="rec"?"input":"tape",x1,h*.84);
     const nx=x0+clamp(needle,0,1.05)*(x1-x0);g.fillStyle=P.needle;g.fillRect(nx-1.2,h*.12,2.4,h*.62);
     const sh=g.createLinearGradient(0,0,w,0);sh.addColorStop(0,"rgba(0,0,0,.18)");sh.addColorStop(.15,"rgba(0,0,0,0)");sh.addColorStop(.85,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.18)");g.fillStyle=sh;g.fillRect(0,0,w,h);
+    return}
+  if(P.style==="lcd"){ // blue-backlit LCD bar, '94
+    const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#b6d8ff");bg.addColorStop(1,"#7fb2f0");g.fillStyle=bg;g.fillRect(0,0,w,h);
+    const segs=20,x0=w*.1,x1=w*.9,sw=(x1-x0)/segs;g.font="700 "+Math.round(h*.1)+"px "+font;g.textBaseline="middle";
+    for(let k=0;k<segs;k++){const f=(k+.5)/segs,on=f<=needle||Math.abs(f-peak)<.5/segs,hh=h*(.16+.22*f);
+      g.fillStyle=on?"rgba(10,25,50,.9)":"rgba(10,25,50,.08)";g.fillRect(x0+k*sw+sw*.14,h*.62-hh,sw*.72,hh)}
+    g.fillStyle="rgba(10,25,50,.75)";g.textAlign="center";for(const d of [-20,-10,-5,0,3]){g.fillText((d>0?"+":"")+d,x0+fdb(d)*(x1-x0),h*.76)}
+    g.textAlign="left";g.fillText("L+R",x0,h*.16);if(D.mode==="rec"){g.textAlign="right";g.fillText("REC ●",x1,h*.16)}
+    return}
+  if(P.style==="ring"){ // amber LED ring, '99
+    g.fillStyle="#08262a";g.fillRect(0,0,w,h);const cx=w/2,cy=h*.52,R=h*.36,n=24;
+    for(let k=0;k<n;k++){const f=(k+.5)/n,a=Math.PI*.75+f*Math.PI*1.5,on=f<=needle||Math.abs(f-peak)<.5/n,hot=f>fdb(0);
+      const col=hot?[255,90,80]:[255,180,90];g.fillStyle=on?"rgb("+col+")":"rgba("+col+",.12)";if(on){g.shadowColor="rgba("+col+",.9)";g.shadowBlur=h*.05}else g.shadowBlur=0;
+      g.beginPath();g.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,h*.035,0,Math.PI*2);g.fill()}
+    g.shadowBlur=0;g.fillStyle="rgba(255,190,110,.9)";g.textAlign="center";g.textBaseline="middle";g.font="600 "+Math.round(h*.16)+"px "+font;
+    const dbv=needle>0.01?Math.round(20*Math.log10(needle*(Math.pow(10,3/20)-.1)+.1)):-20;g.fillText((dbv>0?"+":"")+Math.max(-20,dbv),cx,cy);
+    g.font="600 "+Math.round(h*.07)+"px "+font;g.fillStyle="rgba(255,190,110,.5)";g.fillText(D.mode==="rec"?"rec level":"dB",cx,cy+h*.15);
+    return}
+  if(P.style==="scope"){ // live waveform, '31
+    g.fillStyle="#05060b";g.fillRect(0,0,w,h);
+    g.strokeStyle="rgba(255,255,255,.05)";g.lineWidth=1;for(let k=1;k<8;k++){g.beginPath();g.moveTo(k*w/8,0);g.lineTo(k*w/8,h);g.stroke()}for(let k=1;k<4;k++){g.beginPath();g.moveTo(0,k*h/4);g.lineTo(w,k*h/4);g.stroke()}
+    const buf=an?drawVU.buf:null,N=buf?Math.min(buf.length,512):0,lg=g.createLinearGradient(0,0,w,0);lg.addColorStop(0,"#7a5cff");lg.addColorStop(.5,"#2fd6c8");lg.addColorStop(1,"#ff5fa8");
+    g.strokeStyle=lg;g.lineWidth=Math.max(1.5,h*.018);g.shadowColor="rgba(120,160,255,.8)";g.shadowBlur=h*.06;g.beginPath();
+    for(let x=0;x<=w;x+=2){const v=N?buf[Math.floor(x/w*(N-1))]*1.8:Math.sin(x/w*Math.PI*4+performance.now()/900)*.015;const y=h/2-clamp(v,-1,1)*h*.4;x?g.lineTo(x,y):g.moveTo(x,y)}
+    g.stroke();g.shadowBlur=0;
+    g.fillStyle="rgba(201,205,240,.55)";g.font="500 "+Math.round(h*.075)+"px "+font;g.textBaseline="middle";g.textAlign="left";g.fillText(D.mode==="rec"?"INPUT":"TAPE",w*.05,h*.12);
+    const bw=w*.9*clamp(needle,0,1);const bg2=g.createLinearGradient(w*.05,0,w*.95,0);bg2.addColorStop(0,"#7a5cff");bg2.addColorStop(1,"#ff5fa8");g.fillStyle="rgba(255,255,255,.08)";g.fillRect(w*.05,h*.9,w*.9,h*.025);g.fillStyle=bg2;g.fillRect(w*.05,h*.9,bw,h*.025);
+    if(D.mode==="rec"){g.fillStyle="#ff5fa8";g.textAlign="right";g.fillText("● REC",w*.95,h*.12)}
     return}
   if(P.digital){ // fluorescent bar display
     g.fillStyle="#061010";g.fillRect(0,0,w,h);
@@ -923,7 +1075,8 @@ function renderRoute(){
     else if(parts[0]==="label"){show.label=true;dlgTape=t;dlgSide=parts[2]==="B"?"B":"A"}
     else{show.discard=true;dlgTape=t}}
   const L=$("#dlg-label"),Dd=$("#dlg-discard");
-  if(show.label&&L.hidden){const sh=SHELLS[dlgTape.shell%SHELLS.length];const paper=$("#label-form");paper.style.setProperty("--stripe",sh.s);paper.style.setProperty("--ink",INKS[dlgTape.ink%INKS.length]);
+  if(show.label&&L.hidden){const sh=SHELLS[dlgTape.shell%SHELLS.length];const paper=$("#label-form");paper.style.setProperty("--stripe",sh.s);
+    $("#shell-select").value=String(dlgTape.shell%SHELLS.length);paintShellSwatch();paper.style.setProperty("--ink",INKS[dlgTape.ink%INKS.length]);
     paper.classList.toggle("side-b",dlgSide==="B");$("#dl-side").textContent=dlgSide;$("#dl-title").textContent="Label for side "+dlgSide;
     const inp=$("#label-input");inp.value=sideLabel(dlgTape,dlgSide);L.hidden=false;setTimeout(()=>{inp.focus();inp.select()},30)}
   else if(!show.label)L.hidden=true;
@@ -946,7 +1099,10 @@ window.addEventListener("popstate",renderRoute);
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",goBack));
 document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)goBack()}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".overlay:not([hidden])")){e.preventDefault();goBack()}});
-$("#label-form").addEventListener("submit",e=>{e.preventDefault();if(dlgTape){dlgTape.labels=Object.assign({A:"",B:""},dlgTape.labels);dlgTape.labels[dlgSide]=$("#label-input").value.trim();saveMeta(dlgTape);renderRack();if(D.tape===dlgTape)renderDeck()}goBack()});
+function paintShellSwatch(){const sh=SHELLS[+$("#shell-select").value||0],sw=$("#shell-swatch");sw.style.setProperty("--sb",sh.b);sw.style.setProperty("--se",sh.e);sw.style.setProperty("--ss",sh.s);$("#label-form").style.setProperty("--stripe",sh.s)}
+SHELLS.forEach((sh,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=sh.n;$("#shell-select").append(o)});
+$("#shell-select").addEventListener("change",paintShellSwatch);
+$("#label-form").addEventListener("submit",e=>{e.preventDefault();if(dlgTape){dlgTape.shell=+$("#shell-select").value||0;dlgTape.labels=Object.assign({A:"",B:""},dlgTape.labels);dlgTape.labels[dlgSide]=$("#label-input").value.trim();saveMeta(dlgTape);renderRack();if(D.tape===dlgTape)renderDeck()}goBack()});
 $("#dd-yes").addEventListener("click",async()=>{const t=dlgTape;if(t){if(D.tape===t)await doEject(true);await deleteTapeData(t.id);tapes=tapes.filter(x=>x!==t);if(!store.ok)store.memTapes=tapes;renderRack()}goBack()});
 $("#cog").addEventListener("click",()=>go("#/options"));
 if(ROUTED){const h=curHash();history.replaceState({ferrite:0},"","#/");if(h!=="#/")history.pushState({ferrite:1},"",h)}
@@ -962,7 +1118,13 @@ const SKIN_LIST=[
   {id:"midnight",name:"Midnight",year:"1982",model:"TD-15 Stereo cassette deck",spec:"Type I/II/IV · Auto-reverse ready",
    vu:{style:"led"},mini:["#1c1c1e","#0c0c0d","#2e2e31","#ffb340"]},
   {id:"digital",name:"Digital",year:"1988",model:"TD-15 Digital control deck",spec:"FL display · Logic control",
-   vu:{digital:true},mini:["#34373b","#2a2c2f","#53575c","#7ff6e0"]}];
+   vu:{digital:true},digits:true,mini:["#34373b","#2a2c2f","#53575c","#7ff6e0"]},
+  {id:"silver",name:"Silver",year:"1994",model:"TD-15 Micro component deck",spec:"Dolby-free · Auto stop · Blue LCD",
+   vu:{style:"lcd"},digits:true,mini:["#c3c9cf","#8a929b","#eef1f4","#9ec8ff"]},
+  {id:"clear",name:"Clear",year:"1999",model:"td-15 see-through deck",spec:"translucent shell · amber readout",
+   vu:{style:"ring"},digits:true,mini:["#cdebea","#2a9aa4","#ffffff","#ffb35a"]},
+  {id:"aurora",name:"Aurora",year:"2031",model:"TD-15 Light-field tape deck",spec:"Glass slab · Ambient waveform",
+   vu:{style:"scope"},digits:true,mini:["#0e1018","#7a5cff","#1d2030","#2fd6c8"]}];
 const skinOf=id=>SKIN_LIST.find(k=>k.id===id)||SKIN_LIST[2];
 function applySkin(id){const k=skinOf(id);document.documentElement.dataset.skin=k.id;try{localStorage.setItem("ferrite-skin",k.id)}catch(e){}
   $(".model").textContent=k.model;$(".spec").textContent=k.spec;renderSkinGrid()}
@@ -992,6 +1154,11 @@ $("#opt-wear").addEventListener("change",e=>{const v=e.target.checked?"on":"off"
   for(let i=0;i<5;i++){const x=rnd()*N,y=rnd()*N,r=20+rnd()*50;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,"rgba(60,45,25,.06)");gr.addColorStop(1,"rgba(60,45,25,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
   document.documentElement.style.setProperty("--wear","url("+c.toDataURL("image/png")+")")}catch(e){}})();
 applySkin(document.documentElement.dataset.skin);
+/* give every control its own patch of wear, so no two keys carry the same scratches */
+(function varyWear(){let sd=4242;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  document.querySelectorAll(".key").forEach(el=>{el.style.setProperty("--wp",Math.round(r()*400)+"px "+Math.round(r()*400)+"px");el.style.setProperty("--ws",Math.round(150+r()*120)+"px");
+    el.style.setProperty("--gx",Math.round(30+r()*40)+"%");el.style.setProperty("--gy",Math.round(45+r()*30)+"%");el.style.setProperty("--ga",(.06+r()*.1).toFixed(2));
+    el.style.setProperty("--wt",(r()<.5?"scaleX(-1)":"none")+" "+(r()<.5?"scaleY(-1)":""))})})();
 
 /* ================= tapes on file: export and import =================
    A tape file is a plain .zip: tape.json (labels, look, position) plus side-A.wav and side-B.wav
@@ -1124,7 +1291,7 @@ $("#fileinput").onchange=async e=>{const f=e.target.files[0];if(!f)return;ensure
 $("#newtape").onclick=async()=>{const t=newTape({A:"",B:""});tapes.push(t);if(!store.ok)store.memTapes=tapes;await saveMeta(t);renderRack();
   const sl=document.querySelector('.slot[data-id="'+t.id+'"]');if(sl)sl.scrollIntoView({block:"nearest",behavior:"smooth"});go("#/label/"+t.id+"/A")};
 
-function newTape(labels,extra){return Object.assign({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),labels,shell:Math.floor(Math.random()*SHELLS.length),ink:Math.floor(Math.random()*INKS.length),
+function newTape(labels,extra){return Object.assign({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),labels,shell:Math.floor(Math.random()*NEW_SHELLS),ink:Math.floor(Math.random()*INKS.length),
   tilt:+(Math.random()*4-2.5).toFixed(1),p:0,side:"A",used:{A:[],B:[]},created:Date.now()},extra||{})}
 
 /* demo tape: a short tune already recorded at the start of side A */

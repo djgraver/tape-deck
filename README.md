@@ -6,10 +6,10 @@ It's a static site with no build step at runtime: `index.html`, `sw.js`, `manife
 
 ## Offline
 
-- `sw.js` precaches every file in a versioned cache (`ferrite-v8`) on install. Navigations always get the cached `index.html`; other files are cache-first with a 3 s network fallback. The app makes no other network requests, and fonts are self-hosted.
+- `sw.js` precaches every file in a versioned cache (`ferrite-v9`) on install. Navigations always get the cached `index.html`; other files are cache-first with a 3 s network fallback. The app makes no other network requests, and fonts are self-hosted.
 - A new version waits until you tap the "new version" prompt.
 - All paths are relative, so it works from a subfolder such as GitHub Pages' `/tape-deck/`.
-- To ship a change, bump the cache name in `sw.js` (for example `ferrite-v9`) so browsers pick up the new files.
+- To ship a change, bump the cache name in `sw.js` (for example `ferrite-v10`) so browsers pick up the new files.
 
 ## Screens
 
